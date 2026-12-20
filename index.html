@@ -1100,6 +1100,32 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
         </div>
       </div>
     </div>
+
+    <div class="shop-entry-card reveal" id="b2bEntryCard" style="margin-top:20px;">
+      <div class="support-visual-box" data-open-b2b role="button" tabindex="0" aria-label="B2B 의료기 상사 도매몰 열어보기" style="background:linear-gradient(145deg,#eef2f7 0%,#f8fafc 100%);">
+        <div class="support-kpi">
+          <strong>거래 대상</strong>
+          <span>전국 의료기상사 · 병원 · 기관</span>
+        </div>
+        <div class="support-kpi">
+          <strong>공급 실적</strong>
+          <span>전국 500여 의료기상사 공급</span>
+        </div>
+        <div class="support-kpi">
+          <strong>상품 등록</strong>
+          <span>도매 품목 순차 업데이트 예정</span>
+        </div>
+      </div>
+      <div class="shop-entry-body">
+        <span class="tag-pill" style="align-self:flex-start;background:#eef2f7;color:#1e3a5f;">B2B 거래처 전용</span>
+        <h3>B2B 의료기 상사 도매몰</h3>
+        <p>전국 의료기상사와 병원·기관 거래처를 위한 메디타운 도매 전용 공간입니다. 도매 공급 상품은 순차 등록 예정이며, 사업자 단가·대량 납품 문의는 지금도 바로 가능합니다.</p>
+        <div class="shop-entry-cta">
+          <button class="btn btn-brand btn-lg" type="button" data-open-b2b>도매몰 열어보기 →</button>
+          <a class="btn btn-kakao btn-lg" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">카톡 도매 문의</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2442,6 +2468,57 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
   </div>
 </div>
 
+<!-- ================= B2B WHOLESALE MODAL ================= -->
+<div class="shop-modal" id="b2bModal" role="dialog" aria-modal="true" aria-labelledby="b2bModalHeading" aria-hidden="true">
+  <div class="shop-modal-sheet">
+    <div class="shop-modal-head">
+      <div class="shop-modal-title">
+        <strong id="b2bModalHeading">B2B 의료기 상사 도매몰</strong>
+        <span>전국 500여 의료기상사 공급 · 사업자 전용 도매·납품 상담</span>
+      </div>
+      <button class="shop-modal-close" id="b2bModalClose" type="button" aria-label="도매몰 닫기">✕ 닫기</button>
+    </div>
+    <div class="shop-modal-body" id="b2bModalBody">
+      <div class="callout" style="margin-bottom:20px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <span><strong>도매 상품 순차 등록 중입니다.</strong> — 아래 문의 채널로 사업자명과 필요 품목·수량을 알려 주시면 도매 단가표와 재고 일정을 바로 안내해 드립니다.</span>
+      </div>
+
+      <div class="model-grid">
+        <article class="model-card">
+          <div class="model-top" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          </div>
+          <div class="model-body">
+            <h4>수동·특수형 휠체어 도매 공급</h4>
+            <p>벨로9 초경량 휠체어를 비롯한 병원·가정용 수동휠체어, MRI·활동·유아·입수용 특수형 모델 대량 공급을 지원합니다. (품목 상세 등록 예정)</p>
+            <span class="model-meta">B2B 도매 · 상품 등록 예정</span>
+          </div>
+        </article>
+
+        <article class="model-card">
+          <div class="model-top" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </div>
+          <div class="model-body">
+            <h4>수리용 부품·액세서리 도매</h4>
+            <p>시트, 타이어·튜브, 앞바퀴 캐스터, 브레이크, 링겔대·링겔꽂이, 안전벨트, 휠체어 가방 등 상시 창고 재고 부품을 도매로 공급합니다. (품목 상세 등록 예정)</p>
+            <span class="model-meta">B2B 도매 · 부품 공급 문의</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-note" style="margin-top:22px;">
+        <p><strong>B2B 도매·거래처 등록 문의</strong> — 상호(사업자명), 연락처, 필요 품목을 카톡 또는 전화로 남겨 주시면 바로 상담해 드립니다.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">카톡 도매 문의</a>
+          <a class="btn btn-brand" href="tel:0507-1321-9054">0507-1321-9054</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= LIGHTBOX ================= -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기" aria-hidden="true">
   <span class="lb-count" id="lbCount" aria-live="polite"></span>
@@ -2589,6 +2666,45 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
     if (e.key === 'Escape' && shopModal && shopModal.classList.contains('open')) {
       var lbEl = document.getElementById('lightbox');
       if (!lbEl || !lbEl.classList.contains('open')) closeShopModal();
+    }
+  });
+
+  /* ---------- B2B Modal (1-cut entry) ---------- */
+  var b2bModal = document.getElementById('b2bModal');
+  var b2bModalBody = document.getElementById('b2bModalBody');
+  var b2bModalClose = document.getElementById('b2bModalClose');
+  function openB2bModal() {
+    if (!b2bModal) return;
+    b2bModal.classList.add('open');
+    b2bModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (b2bModalBody) b2bModalBody.scrollTop = 0;
+  }
+  function closeB2bModal() {
+    if (!b2bModal) return;
+    b2bModal.classList.remove('open');
+    b2bModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-open-b2b]')).forEach(function (el) {
+    el.addEventListener('click', openB2bModal);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openB2bModal();
+      }
+    });
+  });
+  if (b2bModalClose) b2bModalClose.addEventListener('click', closeB2bModal);
+  if (b2bModal) {
+    b2bModal.addEventListener('click', function (e) {
+      if (e.target === b2bModal) closeB2bModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && b2bModal && b2bModal.classList.contains('open')) {
+      var lbEl = document.getElementById('lightbox');
+      if (!lbEl || !lbEl.classList.contains('open')) closeB2bModal();
     }
   });
 
