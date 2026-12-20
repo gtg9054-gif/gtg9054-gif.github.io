@@ -156,7 +156,8 @@ section[id], footer[id]{scroll-margin-top:calc(var(--header-h) + 8px);}
   height:var(--header-h);display:flex;align-items:center;gap:24px;
 }
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;min-height:44px;}
-.brand-mark{width:40px;height:40px;flex-shrink:0;border-radius:11px;overflow:hidden;}
+.brand-mark{width:auto;height:38px;flex-shrink:0;border-radius:6px;display:block;}
+.footer-brand .brand-mark{background:#fff;padding:4px 8px;border-radius:8px;height:40px;}
 .brand-text{display:flex;flex-direction:column;line-height:1.15;}
 .brand-name{font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--brand-deep);}
 .brand-sub{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-top:2px;}
@@ -606,12 +607,7 @@ section[id], footer[id]{scroll-margin-top:calc(var(--header-h) + 8px);}
 <header class="site-header" id="top">
   <div class="header-inner">
     <a class="brand" href="#top" aria-label="메디타운 홈으로">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <rect width="40" height="40" rx="11" fill="#0F3D4C"></rect>
-        <circle cx="27" cy="9" r="2.6" fill="#ffffff"></circle>
-        <path d="M27 13v9h-9" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
-        <circle cx="17" cy="26" r="7.5" fill="none" stroke="#8FE0CB" stroke-width="2.8"></circle>
-      </svg>
+      <img class="brand-mark" src="images/meditown-logo.png" alt="메디타운 MEDI+TOWN 로고">
       <span class="brand-text">
         <span class="brand-name">메디타운</span>
         <span class="brand-sub">20년 병원 납품·직접 수리 전문</span>
@@ -1199,12 +1195,7 @@ section[id], footer[id]{scroll-margin-top:calc(var(--header-h) + 8px);}
   <div class="wrap">
     <div class="footer-top">
       <a class="footer-brand brand" href="#top" aria-label="메디타운 맨 위로">
-        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-          <rect width="40" height="40" rx="11" fill="#12485A"></rect>
-          <circle cx="27" cy="9" r="2.6" fill="#ffffff"></circle>
-          <path d="M27 13v9h-9" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
-          <circle cx="17" cy="26" r="7.5" fill="none" stroke="#8FE0CB" stroke-width="2.8"></circle>
-        </svg>
+        <img class="brand-mark" src="images/meditown-logo.png" alt="메디타운 MEDI+TOWN 로고">
         <span class="brand-text">
           <span class="brand-name">메디타운</span>
           <span class="brand-sub">20년 병원 납품·직접 수리 전문</span>
