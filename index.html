@@ -738,6 +738,169 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
   .gallery-body{padding:14px 15px 16px;}
   .tab-btn{font-size:13.5px;}
 }
+
+/* Compact 1-cut Shop Entry Card & Fullscreen Shop Modal */
+.shop-entry-card{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:0;
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.shop-entry-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.shop-entry-media{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:6px;
+  padding:12px;
+  background:var(--surface-2);
+  cursor:pointer;
+}
+.shop-entry-media img{
+  width:100%;
+  height:148px;
+  object-fit:cover;
+  border-radius:10px;
+  background:#fff;
+  display:block;
+}
+.shop-entry-body{
+  padding:28px 30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+}
+.shop-entry-body h3{
+  font-size:24px;
+  line-height:1.3;
+  letter-spacing:-.02em;
+  color:var(--ink);
+  margin:0;
+}
+.shop-entry-body p{
+  font-size:15px;
+  line-height:1.65;
+  color:var(--ink-2);
+  margin:0;
+}
+.shop-entry-cats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.shop-cat-chip{
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:13.5px;
+  font-weight:700;
+  padding:8px 13px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .15s, border-color .15s, color .15s;
+}
+.shop-cat-chip:hover{
+  background:var(--brand-tint);
+  border-color:var(--brand);
+  color:var(--brand-dark);
+}
+.shop-entry-cta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:4px;
+}
+
+/* Shop Modal */
+.shop-modal{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  background:rgba(15,23,42,.62);
+  backdrop-filter:blur(4px);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  padding:18px;
+}
+.shop-modal.open{display:flex;}
+.shop-modal-sheet{
+  background:var(--bg);
+  width:100%;
+  max-width:1120px;
+  height:92vh;
+  max-height:92vh;
+  border-radius:20px;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.shop-modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:16px 22px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.shop-modal-title{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.shop-modal-title strong{
+  font-size:18px;
+  color:var(--ink);
+}
+.shop-modal-title span{
+  font-size:13px;
+  color:var(--ink-2);
+}
+.shop-modal-close{
+  border:1px solid var(--border);
+  background:var(--surface-2);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:14px;
+  font-weight:700;
+  padding:9px 15px;
+  border-radius:999px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.shop-modal-close:hover{background:#e2e8f0;}
+.shop-modal-body{
+  overflow-y:auto;
+  padding:22px 24px 40px;
+  -webkit-overflow-scrolling:touch;
+}
+.shop-modal-body .reveal{
+  opacity:1 !important;
+  transform:none !important;
+}
+@media (max-width:860px){
+  .shop-entry-card{grid-template-columns:1fr;}
+  .shop-entry-media img{height:126px;}
+  .shop-entry-body{padding:20px 18px 22px;}
+  .shop-entry-body h3{font-size:20px;}
+  .shop-modal{padding:0;}
+  .shop-modal-sheet{height:96vh;max-height:96vh;border-radius:18px 18px 0 0;}
+  .shop-modal-head{padding:14px 16px;}
+  .shop-modal-body{padding:16px 14px 36px;}
+}
+
 </style>
 </head>
 <body>
@@ -891,7 +1054,580 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
       <p>메디타운이 직접 취급하고 수리해 온 휠체어와 부품입니다. <strong>홈페이지에 올라온 대표 모델 외 정부 지원 보조기기 전 품목도 배송 및 상담이 가능</strong>하며, 사용 기간과 이동 환경에 맞는 것만 솔직하게 추천해 드립니다.</p>
     </div>
 
+    <div class="shop-entry-card reveal" id="shopEntryCard">
+      <div class="shop-entry-media" data-open-shop="panel-shop-manual" role="button" tabindex="0" aria-label="다양각색의 휠체어 쇼핑몰 열어보기">
+        <img src="images/velo9-detail2.jpg" width="400" height="400" loading="lazy" alt="메디타운 벨로9 초경량 수동휠체어">
+        <img src="images/mri-wheelchair.jpg" width="400" height="400" loading="lazy" alt="MRI실 전용 특수형 휠체어">
+        <img src="images/careline-narae-s100.jpg" width="400" height="400" loading="lazy" alt="케어라인 나래 S100 전동휠체어">
+        <img src="images/nadri-110.jpg" width="400" height="400" loading="lazy" alt="나드리 110 전동스쿠터">
+      </div>
+      <div class="shop-entry-body">
+        <span class="tag-pill" style="align-self:flex-start;">한눈에 열어보는 메디타운 쇼핑몰</span>
+        <h3>다양각색의 휠체어 쇼핑몰</h3>
+        <p>수동·특수형(MRI·활동·유아·뇌성마비·입수용)부터 부품·직접 수리, 전동휠체어, 전동스쿠터까지 아래 버튼을 누르면 한 화면에서 편하게 둘러보실 수 있습니다.</p>
+        <div class="shop-entry-cats" aria-label="카테고리 바로 열기">
+          <button class="shop-cat-chip" type="button" data-open-shop="panel-shop-manual">01 수동·특수형</button>
+          <button class="shop-cat-chip" type="button" data-open-shop="panel-shop-parts">02 부품·직접수리</button>
+          <button class="shop-cat-chip" type="button" data-open-shop="panel-shop-power">03 전동휠체어</button>
+          <button class="shop-cat-chip" type="button" data-open-shop="panel-shop-scooter">04 전동스쿠터</button>
+        </div>
+        <div class="shop-entry-cta">
+          <button class="btn btn-brand btn-lg" type="button" data-open-shop="panel-shop-manual">쇼핑몰 전체 보기 →</button>
+          <a class="btn btn-kakao btn-lg" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">카톡 바로 상담</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 02: SUPPORT ================= -->
+<section class="section section-alt" id="support" aria-labelledby="support-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">02 · 보조기기 정부지원</p>
+      <h2 id="support-title">보조기기 정부지원,<br>헷갈리는 절차를 차근차근 안내합니다</h2>
+      <p>등록 장애인이라면 수동·전동휠체어와 의료용 스쿠터를 건강보험 또는 의료급여로 구입할 수 있습니다. 2026년 3월 시행 고시 기준으로 기준액, 사전승인, 청구서류를 정리했습니다.</p>
+    </div>
+
+    <div class="callout reveal" style="margin-top:0;background:#fff;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <span><strong>안내 기준</strong> — 아래 내용은 2026년 3월 25일 시행 보건복지부고시 제2026-56호(장애인보조기기 보험급여 기준 등 세부사항)와 국민건강보험공단 안내를 기준으로 정리했습니다. 실제 급여 여부와 지급액은 처방 내용과 공단(또는 지자체) 심사로 결정되므로, 구입 전에 꼭 확인해 주세요.</span>
+    </div>
+
     <div class="tabs reveal" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="보조기기 정부지원 안내 분류">
+        <button class="tab-btn" type="button" role="tab" id="tab-support-steps" aria-controls="panel-support-steps" aria-selected="true" tabindex="0"><span class="tab-num">01</span>보조기기 신청절차</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-support-docs" aria-controls="panel-support-docs" aria-selected="false" tabindex="-1"><span class="tab-num">02</span>보조기기 청구서류</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-support-eligibility" aria-controls="panel-support-eligibility" aria-selected="false" tabindex="-1"><span class="tab-num">03</span>자격조건</button>
+      </div>
+
+      <!-- ---------- Panel: 신청절차 ---------- -->
+      <div class="tab-panel" role="tabpanel" id="panel-support-steps" aria-labelledby="tab-support-steps">
+        <p class="panel-lead">처방전 발급부터 환급금 입금까지 네 단계입니다. <strong>전동휠체어·전동스쿠터는 구입 전 사전승인이 반드시 필요</strong>하고, 일반형 수동휠체어는 사전승인 없이 처방전으로 구입한 뒤 청구합니다.</p>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-body">
+              <span class="step-tag">진료 · 처방</span>
+              <h4>전문의 진료 및 보조기기 처방전 발급</h4>
+              <p>장애 유형과 상태에 맞는 전문의(지체·뇌병변 장애는 재활의학과·정형외과·신경외과·신경과·외과, 심장·호흡기 장애는 해당 내과 포함)가 진료 후 보조기기 처방전을 발급합니다. 처방전 유효기간은 발급일부터 6개월이며, 전동휠체어·전동스쿠터 등 일부 품목은 검사 결과지가 함께 첨부됩니다.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-body">
+              <span class="step-tag">구입 전 필수</span>
+              <h4>사전승인 — 전동휠체어·전동스쿠터는 필수</h4>
+              <p><strong>건강보험:</strong> 전동휠체어(가·나·다군), 의료용 스쿠터, 활동형·틸팅형·리클라이닝형·유모차형 수동휠체어, 자세보조용구, 이동식전동리프트, 몸통지지보행차는 구입 전에 국민건강보험공단에 ‘보조기기 급여 사전 승인 신청서’(별지 제24호서식)와 처방전을 제출해 승인을 받아야 합니다(처리기간 7일). 일반형 수동휠체어는 사전승인 없이 처방전으로 구입한 뒤 청구합니다.<br><strong>의료급여(기초생활수급자 등):</strong> 지팡이·목발·흰지팡이·전지를 제외한 모든 품목을 구입 전에 주민센터·시·군·구청에 신청해 ‘적격 통보’를 받아야 합니다.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div class="step-body">
+              <span class="step-tag">구입 · 서류 수령</span>
+              <h4>메디타운 구입 및 세금계산서·바코드 사진 수령</h4>
+              <p>공단에 등록된 업소와 등록 제품에서 구입해야 급여가 인정됩니다. 세금계산서(또는 현금영수증·카드전표), 표준코드와 바코드가 보이는 제품 사진, 처방전을 챙겨 드립니다. 급여 결정 통보일로부터 6개월 이내에 구입해야 합니다.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div class="step-body">
+              <span class="step-tag">청구 · 환급</span>
+              <h4>지급청구서 제출 및 환급금 입금</h4>
+              <p>건강보험 가입자는 국민건강보험공단(지사)에, 의료급여 수급자는 주민센터·시·군·구청에 지급청구서와 서류를 제출합니다. 심사 후 공단(기금) 부담금이 신청인 또는 판매업소 계좌로 입금됩니다. 보조기기 검수확인서는 자세보조용구만 해당하며, 수동·전동휠체어와 전동스쿠터는 제출 대상에서 면제됩니다.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <span><strong>메디타운이 돕는 부분</strong> — 처방전에 적힌 품목 확인, 등록 제품·등록 업소 여부 확인, 세금계산서·바코드 사진 등 청구 서류 안내까지 함께 도와드립니다. 다만 최종 급여 결정과 지급은 국민건강보험공단 또는 지자체가 합니다.</span>
+        </div>
+        <p class="source-line">출처: 국민건강보험공단 장애인보조기기 급여 안내 · 보건복지부고시 제2026-56호 · 「국민건강보험법」 시행규칙 제26조 · 「의료급여법」 시행규칙 제25조</p>
+      </div>
+
+      <!-- ---------- Panel: 청구서류 ---------- -->
+      <div class="tab-panel" role="tabpanel" id="panel-support-docs" aria-labelledby="tab-support-docs" hidden>
+        <p class="panel-lead">가입자 유형에 따라 <strong>지원 비율과 청구 창구가 다릅니다.</strong> 아래 목록은 휠체어·전동스쿠터 신청 시 기본적으로 준비해야 하는 서류입니다.</p>
+
+        <div class="doc-grid">
+          <article class="doc-card reveal">
+            <span class="doc-badge">공단 90% 부담 · 본인 10%</span>
+            <h4>건강보험 가입자</h4>
+            <p class="doc-sub">기준액·제품별 고시금액·실제 구입가 중 가장 낮은 금액의 90%를 공단이 부담합니다. 차상위 본인부담경감 대상자는 100%를 지원받습니다.</p>
+            <ul class="doc-list">
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여비 지급청구서</strong> (별지 제21호서식)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 처방전</strong> (별지 제22호의2서식 등) 및 해당 검사 결과지</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 검수확인서</strong> — 자세보조용구만 해당 (수동·전동휠체어, 전동스쿠터는 면제)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>세금계산서</strong> 또는 현금영수증·카드전표 (카드전표는 거래명세서 포함)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>표준코드·바코드가 보이는 제품 사진</strong> 1장</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>통장 사본</strong> (계좌로 환급받을 때)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>사전승인 품목</strong>: 보조기기 급여 사전 승인 신청서(별지 제24호서식)와 승인 통보 (구입 전)</span></li>
+            </ul>
+            <p class="doc-note">청구 창구: 국민건강보험공단(지사) · 대표전화 1577-1000</p>
+          </article>
+
+          <article class="doc-card reveal">
+            <span class="doc-badge alt">의료급여기금 100% 부담 · 기준액 내 본인부담 없음</span>
+            <h4>기초생활수급자 · 의료급여 수급자</h4>
+            <p class="doc-sub">의료급여 1·2종 수급권자는 구분 없이 기준액·고시금액·실구입가 중 가장 낮은 금액을 기금에서 100% 부담합니다. 기준액을 넘는 금액은 본인 부담입니다.</p>
+            <ul class="doc-list">
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여신청서</strong> (별지 제13호서식)와 처방전 — 구입 전 시·군·구청(주민센터) 제출</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>시·군·구청 적격 통보서</strong> (급여 결정 통보)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 처방전</strong> (사전 신청 시 제출, 구입 시 지참)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>세금계산서</strong></span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 검수확인서</strong> — 해당 품목만 (휠체어·전동스쿠터는 면제)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여비 지급청구서</strong> (별지 제14호의5서식)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>통장 사본</strong> (계좌 입금 시)</span></li>
+            </ul>
+            <p class="doc-note">청구 창구: 거주지 관할 주민센터·시·군·구청</p>
+          </article>
+        </div>
+
+        <div class="callout reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><strong>차상위계층이라면</strong> — 차상위 본인부담경감 대상자는 건강보험 가입자이므로 국민건강보험공단에 청구하며, 최저금액의 100%를 공단이 부담합니다(본인부담 없음). 어느 경우든 기준액·고시금액을 초과하는 금액은 본인 부담입니다.</span>
+        </div>
+
+        <p class="source-line">출처: 국민건강보험공단 장애인보조기기 급여 안내 · 「국민건강보험법」 시행규칙 제26조·별표 7 · 「의료급여법」 시행규칙 제25조 · 보건복지부고시 제2026-56호</p>
+      </div>
+
+      <!-- ---------- Panel: 자격조건 ---------- -->
+      <div class="tab-panel" role="tabpanel" id="panel-support-eligibility" aria-labelledby="tab-support-eligibility" hidden>
+        <p class="panel-lead">지원 대상은 <strong>장애인복지법에 따라 등록한 장애인</strong> 중 해당 보조기기의 세부 인정기준을 충족하는 분입니다. 최종 대상 여부는 전문의 처방과 공단(또는 지자체) 심사로 결정됩니다.</p>
+
+        <div class="info-grid">
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h4>등록 장애인</h4>
+            <p>장애인복지법에 따라 등록된 지체·뇌병변·심장·호흡기 장애인 중 해당 장애 유형의 의학적 기준을 충족하고 전문의가 필요를 인정해야 합니다. 전동휠체어·전동스쿠터는 팔 근력·보행능력·인지 및 조작능력 기준을 함께 확인합니다.</p>
+          </article>
+
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+            </div>
+            <h4>내구연한</h4>
+            <p>같은 유형의 보조기기는 정해진 내구연한 안에 1인당 1회 지원받습니다. 수동휠체어 5년, 전동휠체어·전동스쿠터 6년, 전동휠체어·전동스쿠터용 전지는 1년 6개월입니다. 장애 상태가 크게 달라진 경우 전문의 처방으로 다시 인정될 수 있습니다.</p>
+          </article>
+
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            </div>
+            <h4>국가유공자</h4>
+            <p>국가유공자는 보훈(지)청과 보훈병원 보장구센터를 통해 보철구(휠체어) 지급 절차를 진행합니다. 보훈병원 처방전이 필요하며, 건강보험 보조기기 급여와는 중복 적용이 제한될 수 있으므로 먼저 보훈청·보장구센터에서 지급·환급 여부를 확인하시길 권합니다. 상담해 드립니다.</p>
+          </article>
+        </div>
+
+        <h3 class="sub-title">2026년 기준액 및 내구연한</h3>
+        <div class="table-wrap reveal">
+          <table class="fact-table">
+            <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">2026년 장애인 보조기기 기준액 및 내구연한</caption>
+            <thead>
+              <tr>
+                <th scope="col">품목</th>
+                <th scope="col">구분</th>
+                <th scope="col">기준액</th>
+                <th scope="col">내구연한</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>수동휠체어</td><td>일반형</td><td class="num">480,000원</td><td>5년</td></tr>
+              <tr><td>수동휠체어</td><td>활동형</td><td class="num">1,000,000원</td><td>5년</td></tr>
+              <tr><td>수동휠체어</td><td>틸팅형·리클라이닝형</td><td class="num">800,000원</td><td>5년</td></tr>
+              <tr><td>수동휠체어</td><td>유모차형</td><td class="num">1,500,000원</td><td>5년</td></tr>
+              <tr><td>전동휠체어</td><td>가군</td><td class="num">2,360,000원</td><td>6년</td></tr>
+              <tr><td>전동휠체어</td><td>나군</td><td class="num">3,800,000원</td><td>6년</td></tr>
+              <tr><td>전동휠체어</td><td>다군</td><td class="num">3,800,000원</td><td>6년</td></tr>
+              <tr><td>의료용 스쿠터</td><td>—</td><td class="num">1,920,000원</td><td>6년</td></tr>
+              <tr><td>전동휠체어·의료용 스쿠터용 전지</td><td>2개 1세트</td><td class="num">190,000원</td><td>1년 6개월</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><strong>지원금 계산 방식</strong> — 공단(기금) 부담금은 ①기준액, ②제품별 고시금액, ③실제 구입가 중 가장 낮은 금액의 90%(건강보험 일반) 또는 100%(차상위 본인부담경감·의료급여)입니다. 기준액과 고시금액을 넘는 금액은 본인 부담이므로, 구입 전에 제품의 고시금액과 기준액을 함께 확인하는 것이 좋습니다. 전동휠체어·전동스쿠터용 전지는 본체 구입 후 1년 6개월이 지나야 급여 대상이 됩니다.</span>
+        </div>
+
+        <div class="callout reveal" style="background:#FFF9EA;border-color:#F0DFAF;border-left-color:#C99A2E;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span><strong>중복 지원 제한</strong> — 국가유공자, 산업재해 대상자, 장기요양수급자 등 다른 법령에 따라 보조기기에 상당하는 급여를 받을 수 있는 경우에는 건강보험 보조기기 급여가 제한될 수 있습니다. 국민건강보험공단(1577-1000)에 먼저 확인해 주세요.</span>
+        </div>
+
+        <p class="source-line">출처: 보건복지부고시 제2026-56호 별표 5(2026. 3. 25. 시행) · 국민건강보험공단 장애인보조기기 급여제도 안내 · 중앙보훈병원 보장구센터 국가유공자 보철구 지급규정</p>
+      </div>
+    </div>
+
+    <div class="section-note reveal">
+      <p><strong>정부지원이 처음이신가요?</strong> 처방전에 어떤 품목이 적혀 있는지 사진으로 보내 주시면, 어떤 절차와 서류가 필요한지 확인해 드립니다.</p>
+      <a class="btn btn-kakao" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        카톡으로 처방전 문의하기
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 03: ABOUT ================= -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">03 · 회사소개</p>
+      <h2 id="about-title">20년간 휠체어만<br>연구·유통·수리해 온 회사</h2>
+      <p>메디타운은 2011년 경기도 광주시 초월읍에서 문을 연 이래, 휠체어 한 분야만 깊이 있게 다뤄 왔습니다. 팔기 위한 상담이 아니라, 오래 쓸 수 있게 돕는 상담을 원칙으로 합니다.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-story reveal">
+        <p>메디타운은 20년 가까이 휠체어만 연구·유통·수리해 온 전문 회사입니다. 대형병원과 요양병원, 요양원, 보건소에 휠체어를 납품하고 병동 단위로 점검·수리해 온 경험이 저희의 기준입니다.</p>
+        <p>새 제품을 파는 것이 유리하지 않으면 수리부터 권합니다. 시트와 바퀴, 브레이크 상태를 직접 확인한 뒤 수리 가능 여부와 비용을 솔직하게 말씀드립니다. 1~2개월 정도 짧게 쓰실 거라면 보건소 대여가 더 나은 선택일 수 있다는 점도 먼저 안내해 드립니다.</p>
+        <p>브랜드가 다른 휠체어도 부품 상태를 확인해 수리합니다. 공장과 창고에 납품 대기 재고와 수리용 부품을 상시 보유하고 있어, 필요한 부품을 빠르게 찾을 수 있습니다.</p>
+        <blockquote>“수리가 이득이면 수리부터, 팔기 전에 상태부터 확인합니다.”<span>메디타운 상담 원칙</span></blockquote>
+      </div>
+
+      <aside class="spec-card reveal" aria-label="메디타운 사업자 개요">
+        <h3>회사 개요</h3>
+        <ul class="spec-rows">
+          <li><span class="k">상호</span><span class="v">메디타운 (MEDI+TOWN)</span></li>
+          <li><span class="k">대표</span><span class="v">김지훈</span></li>
+          <li><span class="k">사업자등록번호</span><span class="v">126-27-40198</span></li>
+          <li><span class="k">의료기기판매업</span><span class="v">제 2010-5540016-00022 호</span></li>
+          <li><span class="k">의료기기수리업</span><span class="v">제 2022-5540016-00001 호 (전동·일반휠체어)</span></li>
+          <li><span class="k">사업장</span><span class="v">경기도 광주시 초월읍 산이리 13-21</span></li>
+          <li><span class="k">참고</span><span class="v">명함상 13-18 / 공장·창고 초월읍</span></li>
+          <li><span class="k">대표전화</span><span class="v"><a href="tel:0507-1321-9054">0507-1321-9054</a></span></li>
+          <li><span class="k">유선·팩스</span><span class="v">031-769-9054</span></li>
+          <li><span class="k">카카오톡</span><span class="v"><a href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">1:1 오픈채팅</a></span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="gallery cols-2">
+      <button class="gallery-item reveal" type="button"
+        data-lightbox
+        data-full="images/hospital-factory-stock.jpg"
+        data-caption="공장에 대량으로 준비된 납품 대기 휠체어입니다."
+        aria-label="공장 재고 사진 확대 보기">
+        <span class="gallery-media">
+          <img src="images/hospital-factory-stock.jpg" width="1200" height="600" loading="lazy" alt="공장에 박스와 휠체어가 대량으로 쌓여 있는 모습">
+          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+        </span>
+        <span class="gallery-body">
+          <span class="g-title"><span class="mini-tag">공장 재고</span>납품 대기 휠체어 상시 보유</span>
+          <span class="g-desc">병원·기관 납품을 기다리는 휠체어가 공장에 대량으로 준비되어 있습니다.</span>
+        </span>
+      </button>
+
+      <button class="gallery-item reveal" type="button"
+        data-lightbox
+        data-full="images/hospital-wheel-warehouse.jpg"
+        data-caption="수백 대 분량의 바퀴·부품을 상시 보유해 수리·교체에 바로 씁니다."
+        aria-label="부품 창고 사진 확대 보기">
+        <span class="gallery-media">
+          <img src="images/hospital-wheel-warehouse.jpg" width="1200" height="600" loading="lazy" alt="창고에 수백 대 분량의 휠체어 바퀴가 쌓여 있는 모습">
+          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+        </span>
+        <span class="gallery-body">
+          <span class="g-title"><span class="mini-tag">부품 창고</span>수백 대 분량 바퀴·부품 보유</span>
+          <span class="g-desc">수리·교체에 필요한 바퀴와 부품을 창고에 상시 보유하고 있습니다.</span>
+        </span>
+      </button>
+
+      <button class="gallery-item reveal" type="button"
+        data-lightbox
+        data-full="images/repair-license-2022.jpg"
+        data-caption="경기도 광주시 의료기기 수리업 신고증 제 2022-5540016-00001 호 (수리대상: 전동휠체어, 일반휠체어)."
+        aria-label="의료기기 수리업 신고증 확대 보기">
+        <span class="gallery-media">
+          <img src="images/repair-license-2022.jpg" width="1074" height="1572" loading="lazy" style="object-fit:contain;background:#fff;" alt="메디타운 의료기기 수리업 신고증 제 2022-5540016-00001 호">
+          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+        </span>
+        <span class="gallery-body">
+          <span class="g-title"><span class="mini-tag">정부 인증</span>의료기기 수리업 정식 신고 업소</span>
+          <span class="g-desc">제 2022-5540016-00001 호 — 전동휠체어·일반휠체어·배터리 정식 수리 인증 업체입니다.</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 04: CONTACT ================= -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">04 · 상담·문의</p>
+      <h2 id="contact-title">전화 한 통, 카톡 한 줄이면<br>충분합니다</h2>
+      <p>고장 부위 사진이나 처방전을 보내 주시면 수리 가능 여부·비용, 필요한 서류를 확인해 안내해 드립니다.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div>
+          <p class="contact-label">전화 문의</p>
+          <a class="phone-big" href="tel:0507-1321-9054">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            0507-1321-9054
+          </a>
+          <p class="contact-sub">유선·팩스 031-769-9054 · 휠체어 수리·AS, 병원·요양원 납품, 단체 출장 수리, 보조기기 정부지원 상담 모두 같은 번호로 연결됩니다.</p>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn btn-kakao btn-lg" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            카톡 1:1 오픈채팅
+          </a>
+          <a class="btn btn-ghost btn-lg" href="tel:0507-1321-9054">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            전화 연결하기
+          </a>
+        </div>
+        <p class="contact-sub" style="margin-top:-8px;">카톡으로 고장 사진을 보내주시면 수리 가능 여부와 비용을 바로 안내해 드립니다.</p>
+
+        <div class="address-block">
+          <p class="contact-label">사업장 주소</p>
+          <p class="address-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            경기도 광주시 초월읍 산이리 13-21
+          </p>
+          <p class="contact-sub">방문·출장 상담은 전화나 카톡으로 먼저 연락 주시면 일정을 잡아 드립니다. 네이버 지도에서 ‘메디타운’ 또는 아래 주소로 검색하실 수 있습니다.</p>
+          <div class="address-tools">
+            <button class="chip-btn" type="button" data-copy="경기도 광주시 초월읍 산이리 13-21">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              주소 복사
+            </button>
+            <a class="chip-btn" href="https://map.naver.com/p/search/경기도 광주시 초월읍 산이리 13-21" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
+            <a class="chip-btn" href="https://map.kakao.com/?q=경기도 광주시 초월읍 산이리 13-21" target="_blank" rel="noopener noreferrer">카카오맵에서 보기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="biz-card reveal">
+        <h3>사업자 정보</h3>
+        <ul class="biz-list">
+          <li><span class="k">상호</span><span class="v">메디타운 (MEDI+TOWN)</span></li>
+          <li><span class="k">대표</span><span class="v">김지훈</span></li>
+          <li><span class="k">사업자등록번호</span><span class="v">126-27-40198</span></li>
+          <li><span class="k">의료기기판매업</span><span class="v">제 2010-5540016-00022 호</span></li>
+          <li><span class="k">의료기기수리업</span><span class="v">제 2022-5540016-00001 호 (전동·일반휠체어)</span></li>
+          <li><span class="k">사업장</span><span class="v">경기도 광주시 초월읍 산이리 13-21</span></li>
+          <li><span class="k">전화</span><span class="v"><a href="tel:0507-1321-9054">0507-1321-9054</a></span></li>
+          <li><span class="k">유선·팩스</span><span class="v">031-769-9054</span></li>
+          <li><span class="k">카카오톡</span><span class="v"><a href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">1:1 오픈채팅</a></span></li>
+        </ul>
+        <p class="biz-note">수리 비용·납품 견적·제품 가격은 상태와 수량에 따라 달라지므로 상담 후 안내해 드립니다. 모든 안내는 과장 없이 필요한 내용만 말씀드립니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 05: CLIENTS ================= -->
+<section class="section" id="clients" aria-labelledby="clients-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">05 · 현재 납품실적</p>
+      <h2 id="clients-title">지금도 이어지고 있는<br>병원 납품·관리 실적</h2>
+      <p>개원 납품부터 지속 관리까지, 메디타운이 실제로 휠체어를 납품하고 관리하고 있는 기관입니다.</p>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat">
+        <p class="stat-num">20<span>년</span></p>
+        <p class="stat-label">병원·요양원·보건소 휠체어 납품 및 수리 경력</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">500<span>여 곳</span></p>
+        <p class="stat-label">전국 의료기상사에 휠체어 공급</p>
+      </div>
+      <div class="stat">
+        <p class="stat-num">7<span>개 병원</span></p>
+        <p class="stat-label">국제성모·인천성모·분당제생·국군수도병원 등 개원 납품·지속 관리</p>
+      </div>
+    </div>
+
+    <div class="client-grid">
+      <article class="client-card reveal">
+        <span class="client-badge open">개원 납품</span>
+        <h3 class="client-name">국제성모병원</h3>
+        <p class="client-desc">개원 시 휠체어 납품</p>
+      </article>
+      <article class="client-card reveal">
+        <span class="client-badge">납품</span>
+        <h3 class="client-name">인천성모병원</h3>
+        <p class="client-desc">병원용 휠체어 납품</p>
+      </article>
+      <article class="client-card reveal">
+        <span class="client-badge">납품</span>
+        <h3 class="client-name">분당제생병원</h3>
+        <p class="client-desc">병원용 휠체어 납품</p>
+      </article>
+      <article class="client-card reveal">
+        <span class="client-badge open">개원 납품</span>
+        <h3 class="client-name">서초참요양병원</h3>
+        <p class="client-desc">개원 시 휠체어 납품</p>
+      </article>
+      <article class="client-card reveal">
+        <span class="client-badge open">개원 납품</span>
+        <h3 class="client-name">강남구립요양병원</h3>
+        <p class="client-desc">개원 시 휠체어 납품</p>
+      </article>
+      <article class="client-card reveal">
+        <span class="client-badge open">개원 납품</span>
+        <h3 class="client-name">송파참요양병원</h3>
+        <p class="client-desc">개원 시 휠체어 납품</p>
+      </article>
+      <article class="client-card reveal">
+        <span class="client-badge open">지속 관리</span>
+        <h3 class="client-name">국군수도병원</h3>
+        <p class="client-desc">휠체어 관리 중</p>
+      </article>
+      <article class="client-card reveal">
+        <span class="client-badge open">지속 관리</span>
+        <h3 class="client-name">기타 개인 병원</h3>
+        <p class="client-desc">지속 관리 중</p>
+      </article>
+      <article class="client-card is-feature reveal">
+        <span class="client-badge">공급</span>
+        <h3 class="client-name">전국 500여 의료기상사</h3>
+        <p class="client-desc">휠체어 공급 중</p>
+      </article>
+      <article class="client-card is-feature reveal">
+        <span class="client-badge">납품</span>
+        <h3 class="client-name">전국 대학병원</h3>
+        <p class="client-desc">MRI실 전용 휠체어 납품</p>
+      </article>
+    </div>
+
+    <div class="gallery cols-2">
+      <button class="gallery-item reveal pos-high" type="button"
+        data-lightbox
+        data-full="images/hospital-ward-401.jpg"
+        data-caption="401·2병동 간호 스테이션 앞에 납품한 휠체어."
+        aria-label="병동 간호 스테이션 앞 납품 사진 확대 보기">
+        <span class="gallery-media">
+          <img src="images/hospital-ward-401.jpg" width="1200" height="676" loading="lazy" alt="병원 간호 스테이션 앞에 나란히 납품된 휠체어들">
+          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+        </span>
+        <span class="gallery-body">
+          <span class="g-title"><span class="mini-tag">납품</span>401·2병동 간호 스테이션 앞 납품</span>
+          <span class="g-desc">간호 스테이션 앞에 휠체어를 정리해 납품했습니다.</span>
+        </span>
+      </button>
+
+      <button class="gallery-item reveal pos-high" type="button"
+        data-lightbox
+        data-full="images/hospital-ward-505.jpg"
+        data-caption="505병동 새 시트 세팅 완료."
+        aria-label="505병동 새 시트 세팅 완료 사진 확대 보기">
+        <span class="gallery-media">
+          <img src="images/hospital-ward-505.jpg" width="676" height="1200" loading="lazy" alt="병동 복도에 새 파란색 시트를 세팅한 휠체어들이 서 있는 모습">
+          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+        </span>
+        <span class="gallery-body">
+          <span class="g-title"><span class="mini-tag">시트</span>505병동 새 시트 세팅 완료</span>
+          <span class="g-desc">병동 휠체어 전체에 새 시트를 세팅해 드렸습니다.</span>
+        </span>
+      </button>
+
+      <button class="gallery-item reveal pos-high" type="button"
+        data-lightbox
+        data-full="images/hospital-corridor-fleet.jpg"
+        data-caption="병동 복도에 있는 휠체어를 한 번에 정비·관리합니다."
+        aria-label="병동 복도 단체 수리·관리 사진 확대 보기">
+        <span class="gallery-media">
+          <img src="images/hospital-corridor-fleet.jpg" width="676" height="1200" loading="lazy" alt="병원 복도를 따라 줄지어 서 있는 휠체어들">
+          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+        </span>
+        <span class="gallery-body">
+          <span class="g-title"><span class="mini-tag">단체</span>병동 복도 단체 수리·관리</span>
+          <span class="g-desc">여러 대를 한 번에 점검하고 정비합니다.</span>
+        </span>
+      </button>
+
+      <button class="gallery-item reveal" type="button"
+        data-lightbox
+        data-full="images/hospital-hallway-repair.jpg"
+        data-caption="병원 복도에서 진행한 출장 수리 현장."
+        aria-label="병원 복도 출장 수리 사진 확대 보기">
+        <span class="gallery-media">
+          <img src="images/hospital-hallway-repair.jpg" width="1200" height="676" loading="lazy" alt="병원 복도에 놓인 여러 대의 휠체어를 출장 수리하는 현장">
+          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
+        </span>
+        <span class="gallery-body">
+          <span class="g-title"><span class="mini-tag">출장</span>병원 복도 출장 수리</span>
+          <span class="g-desc">기관을 직접 찾아가 현장에서 수리해 드립니다.</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="section-note reveal">
+      <p><strong>병원·요양원·보건소 단체 납품과 출장 수리</strong> — 보유 대수와 수리할 부위를 알려 주시면 견적과 일정을 안내해 드립니다.</p>
+      <a class="btn btn-brand" href="tel:0507-1321-9054">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        납품·출장 수리 문의
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="footer-brand brand" href="#top" aria-label="메디타운 맨 위로">
+        <img class="brand-mark" src="images/meditown-logo.png" alt="메디타운 MEDI+TOWN 로고">
+        <span class="brand-text">
+          <span class="brand-name">메디타운</span>
+          <span class="brand-sub">20년 휠체어 전문 · 병원 납품·직접 수리</span>
+        </span>
+      </a>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="#shop">휠체어쇼핑몰</a>
+        <a href="#support">보조기기 정부지원</a>
+        <a href="#about">회사소개</a>
+        <a href="#contact">상담·문의</a>
+        <a href="#clients">현재 납품실적</a>
+      </nav>
+    </div>
+    <div class="footer-info">
+      <p><strong>메디타운</strong> · 대표 김지훈 · 사업자등록번호 126-27-40198 · 의료기기판매업 신고 제 2010-5540016-00022 호 · 의료기기수리업 신고 제 2022-5540016-00001 호</p>
+      <p>사업장: 경기도 광주시 초월읍 산이리 13-21 · 전화: <a href="tel:0507-1321-9054" style="color:#C7DCE4;">0507-1321-9054</a> · 유선·팩스: 031-769-9054 · 카카오톡: <a href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer" style="color:#C7DCE4;">1:1 오픈채팅</a></p>
+    </div>
+    <p class="footer-disclaimer">본 홈페이지의 제품 정보는 구매 전 참고용이며, 의료기기의 사용은 반드시 의사·전문가와 상담하시기 바랍니다. 보조기기 정부지원 금액과 절차는 보건복지부고시 및 국민건강보험공단·지자체 안내를 기준으로 정리한 것으로, 실제 급여 여부와 지급액은 공단(지자체) 심사 결과에 따라 달라질 수 있습니다. 제품의 효능·효과를 보장하지 않으며, 가격·재고·수리 가능 여부는 상담을 통해 안내해 드립니다.</p>
+    <p class="footer-copy">© 2026 메디타운. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ================= MOBILE CTA ================= -->
+<div class="mobile-cta" role="region" aria-label="빠른 상담">
+  <a class="btn btn-brand" href="tel:0507-1321-9054" aria-label="0507-1321-9054로 전화 문의">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+    0507-1321-9054 전화
+  </a>
+  <a class="btn btn-kakao" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+    💬 카톡 오픈채팅
+  </a>
+</div>
+
+<!-- ================= SHOP MODAL ================= -->
+<div class="shop-modal" id="shopModal" role="dialog" aria-modal="true" aria-labelledby="shopModalHeading" aria-hidden="true">
+  <div class="shop-modal-sheet">
+    <div class="shop-modal-head">
+      <div class="shop-modal-title">
+        <strong id="shopModalHeading">다양각색의 휠체어 쇼핑몰</strong>
+        <span>정부 보조기기 전 품목 배송·상담 가능 · 카톡/전화 1:1 안내</span>
+      </div>
+      <button class="shop-modal-close" id="shopModalClose" type="button" aria-label="쇼핑몰 닫기">✕ 닫기</button>
+    </div>
+    <div class="shop-modal-body" id="shopModalBody">
+      <div class="tabs reveal" data-tabs>
       <div class="tab-list" role="tablist" aria-label="휠체어쇼핑몰 하위 분류">
         <button class="tab-btn" type="button" role="tab" id="tab-shop-manual" aria-controls="panel-shop-manual" aria-selected="true" tabindex="0"><span class="tab-num">01</span>수동휠체어</button>
         <button class="tab-btn" type="button" role="tab" id="tab-shop-parts" aria-controls="panel-shop-parts" aria-selected="false" tabindex="-1"><span class="tab-num">02</span>부품</button>
@@ -1545,543 +2281,8 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= SECTION 02: SUPPORT ================= -->
-<section class="section section-alt" id="support" aria-labelledby="support-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">02 · 보조기기 정부지원</p>
-      <h2 id="support-title">보조기기 정부지원,<br>헷갈리는 절차를 차근차근 안내합니다</h2>
-      <p>등록 장애인이라면 수동·전동휠체어와 의료용 스쿠터를 건강보험 또는 의료급여로 구입할 수 있습니다. 2026년 3월 시행 고시 기준으로 기준액, 사전승인, 청구서류를 정리했습니다.</p>
-    </div>
-
-    <div class="callout reveal" style="margin-top:0;background:#fff;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-      <span><strong>안내 기준</strong> — 아래 내용은 2026년 3월 25일 시행 보건복지부고시 제2026-56호(장애인보조기기 보험급여 기준 등 세부사항)와 국민건강보험공단 안내를 기준으로 정리했습니다. 실제 급여 여부와 지급액은 처방 내용과 공단(또는 지자체) 심사로 결정되므로, 구입 전에 꼭 확인해 주세요.</span>
-    </div>
-
-    <div class="tabs reveal" data-tabs>
-      <div class="tab-list" role="tablist" aria-label="보조기기 정부지원 안내 분류">
-        <button class="tab-btn" type="button" role="tab" id="tab-support-steps" aria-controls="panel-support-steps" aria-selected="true" tabindex="0"><span class="tab-num">01</span>보조기기 신청절차</button>
-        <button class="tab-btn" type="button" role="tab" id="tab-support-docs" aria-controls="panel-support-docs" aria-selected="false" tabindex="-1"><span class="tab-num">02</span>보조기기 청구서류</button>
-        <button class="tab-btn" type="button" role="tab" id="tab-support-eligibility" aria-controls="panel-support-eligibility" aria-selected="false" tabindex="-1"><span class="tab-num">03</span>자격조건</button>
-      </div>
-
-      <!-- ---------- Panel: 신청절차 ---------- -->
-      <div class="tab-panel" role="tabpanel" id="panel-support-steps" aria-labelledby="tab-support-steps">
-        <p class="panel-lead">처방전 발급부터 환급금 입금까지 네 단계입니다. <strong>전동휠체어·전동스쿠터는 구입 전 사전승인이 반드시 필요</strong>하고, 일반형 수동휠체어는 사전승인 없이 처방전으로 구입한 뒤 청구합니다.</p>
-
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">1</span>
-            <div class="step-body">
-              <span class="step-tag">진료 · 처방</span>
-              <h4>전문의 진료 및 보조기기 처방전 발급</h4>
-              <p>장애 유형과 상태에 맞는 전문의(지체·뇌병변 장애는 재활의학과·정형외과·신경외과·신경과·외과, 심장·호흡기 장애는 해당 내과 포함)가 진료 후 보조기기 처방전을 발급합니다. 처방전 유효기간은 발급일부터 6개월이며, 전동휠체어·전동스쿠터 등 일부 품목은 검사 결과지가 함께 첨부됩니다.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">2</span>
-            <div class="step-body">
-              <span class="step-tag">구입 전 필수</span>
-              <h4>사전승인 — 전동휠체어·전동스쿠터는 필수</h4>
-              <p><strong>건강보험:</strong> 전동휠체어(가·나·다군), 의료용 스쿠터, 활동형·틸팅형·리클라이닝형·유모차형 수동휠체어, 자세보조용구, 이동식전동리프트, 몸통지지보행차는 구입 전에 국민건강보험공단에 ‘보조기기 급여 사전 승인 신청서’(별지 제24호서식)와 처방전을 제출해 승인을 받아야 합니다(처리기간 7일). 일반형 수동휠체어는 사전승인 없이 처방전으로 구입한 뒤 청구합니다.<br><strong>의료급여(기초생활수급자 등):</strong> 지팡이·목발·흰지팡이·전지를 제외한 모든 품목을 구입 전에 주민센터·시·군·구청에 신청해 ‘적격 통보’를 받아야 합니다.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">3</span>
-            <div class="step-body">
-              <span class="step-tag">구입 · 서류 수령</span>
-              <h4>메디타운 구입 및 세금계산서·바코드 사진 수령</h4>
-              <p>공단에 등록된 업소와 등록 제품에서 구입해야 급여가 인정됩니다. 세금계산서(또는 현금영수증·카드전표), 표준코드와 바코드가 보이는 제품 사진, 처방전을 챙겨 드립니다. 급여 결정 통보일로부터 6개월 이내에 구입해야 합니다.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">4</span>
-            <div class="step-body">
-              <span class="step-tag">청구 · 환급</span>
-              <h4>지급청구서 제출 및 환급금 입금</h4>
-              <p>건강보험 가입자는 국민건강보험공단(지사)에, 의료급여 수급자는 주민센터·시·군·구청에 지급청구서와 서류를 제출합니다. 심사 후 공단(기금) 부담금이 신청인 또는 판매업소 계좌로 입금됩니다. 보조기기 검수확인서는 자세보조용구만 해당하며, 수동·전동휠체어와 전동스쿠터는 제출 대상에서 면제됩니다.</p>
-            </div>
-          </li>
-        </ol>
-
-        <div class="callout reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-          <span><strong>메디타운이 돕는 부분</strong> — 처방전에 적힌 품목 확인, 등록 제품·등록 업소 여부 확인, 세금계산서·바코드 사진 등 청구 서류 안내까지 함께 도와드립니다. 다만 최종 급여 결정과 지급은 국민건강보험공단 또는 지자체가 합니다.</span>
-        </div>
-        <p class="source-line">출처: 국민건강보험공단 장애인보조기기 급여 안내 · 보건복지부고시 제2026-56호 · 「국민건강보험법」 시행규칙 제26조 · 「의료급여법」 시행규칙 제25조</p>
-      </div>
-
-      <!-- ---------- Panel: 청구서류 ---------- -->
-      <div class="tab-panel" role="tabpanel" id="panel-support-docs" aria-labelledby="tab-support-docs" hidden>
-        <p class="panel-lead">가입자 유형에 따라 <strong>지원 비율과 청구 창구가 다릅니다.</strong> 아래 목록은 휠체어·전동스쿠터 신청 시 기본적으로 준비해야 하는 서류입니다.</p>
-
-        <div class="doc-grid">
-          <article class="doc-card reveal">
-            <span class="doc-badge">공단 90% 부담 · 본인 10%</span>
-            <h4>건강보험 가입자</h4>
-            <p class="doc-sub">기준액·제품별 고시금액·실제 구입가 중 가장 낮은 금액의 90%를 공단이 부담합니다. 차상위 본인부담경감 대상자는 100%를 지원받습니다.</p>
-            <ul class="doc-list">
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여비 지급청구서</strong> (별지 제21호서식)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 처방전</strong> (별지 제22호의2서식 등) 및 해당 검사 결과지</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 검수확인서</strong> — 자세보조용구만 해당 (수동·전동휠체어, 전동스쿠터는 면제)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>세금계산서</strong> 또는 현금영수증·카드전표 (카드전표는 거래명세서 포함)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>표준코드·바코드가 보이는 제품 사진</strong> 1장</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>통장 사본</strong> (계좌로 환급받을 때)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>사전승인 품목</strong>: 보조기기 급여 사전 승인 신청서(별지 제24호서식)와 승인 통보 (구입 전)</span></li>
-            </ul>
-            <p class="doc-note">청구 창구: 국민건강보험공단(지사) · 대표전화 1577-1000</p>
-          </article>
-
-          <article class="doc-card reveal">
-            <span class="doc-badge alt">의료급여기금 100% 부담 · 기준액 내 본인부담 없음</span>
-            <h4>기초생활수급자 · 의료급여 수급자</h4>
-            <p class="doc-sub">의료급여 1·2종 수급권자는 구분 없이 기준액·고시금액·실구입가 중 가장 낮은 금액을 기금에서 100% 부담합니다. 기준액을 넘는 금액은 본인 부담입니다.</p>
-            <ul class="doc-list">
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여신청서</strong> (별지 제13호서식)와 처방전 — 구입 전 시·군·구청(주민센터) 제출</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>시·군·구청 적격 통보서</strong> (급여 결정 통보)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 처방전</strong> (사전 신청 시 제출, 구입 시 지참)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>세금계산서</strong></span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 검수확인서</strong> — 해당 품목만 (휠체어·전동스쿠터는 면제)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여비 지급청구서</strong> (별지 제14호의5서식)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>통장 사본</strong> (계좌 입금 시)</span></li>
-            </ul>
-            <p class="doc-note">청구 창구: 거주지 관할 주민센터·시·군·구청</p>
-          </article>
-        </div>
-
-        <div class="callout reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span><strong>차상위계층이라면</strong> — 차상위 본인부담경감 대상자는 건강보험 가입자이므로 국민건강보험공단에 청구하며, 최저금액의 100%를 공단이 부담합니다(본인부담 없음). 어느 경우든 기준액·고시금액을 초과하는 금액은 본인 부담입니다.</span>
-        </div>
-
-        <p class="source-line">출처: 국민건강보험공단 장애인보조기기 급여 안내 · 「국민건강보험법」 시행규칙 제26조·별표 7 · 「의료급여법」 시행규칙 제25조 · 보건복지부고시 제2026-56호</p>
-      </div>
-
-      <!-- ---------- Panel: 자격조건 ---------- -->
-      <div class="tab-panel" role="tabpanel" id="panel-support-eligibility" aria-labelledby="tab-support-eligibility" hidden>
-        <p class="panel-lead">지원 대상은 <strong>장애인복지법에 따라 등록한 장애인</strong> 중 해당 보조기기의 세부 인정기준을 충족하는 분입니다. 최종 대상 여부는 전문의 처방과 공단(또는 지자체) 심사로 결정됩니다.</p>
-
-        <div class="info-grid">
-          <article class="info-card reveal">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            </div>
-            <h4>등록 장애인</h4>
-            <p>장애인복지법에 따라 등록된 지체·뇌병변·심장·호흡기 장애인 중 해당 장애 유형의 의학적 기준을 충족하고 전문의가 필요를 인정해야 합니다. 전동휠체어·전동스쿠터는 팔 근력·보행능력·인지 및 조작능력 기준을 함께 확인합니다.</p>
-          </article>
-
-          <article class="info-card reveal">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
-            </div>
-            <h4>내구연한</h4>
-            <p>같은 유형의 보조기기는 정해진 내구연한 안에 1인당 1회 지원받습니다. 수동휠체어 5년, 전동휠체어·전동스쿠터 6년, 전동휠체어·전동스쿠터용 전지는 1년 6개월입니다. 장애 상태가 크게 달라진 경우 전문의 처방으로 다시 인정될 수 있습니다.</p>
-          </article>
-
-          <article class="info-card reveal">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-            </div>
-            <h4>국가유공자</h4>
-            <p>국가유공자는 보훈(지)청과 보훈병원 보장구센터를 통해 보철구(휠체어) 지급 절차를 진행합니다. 보훈병원 처방전이 필요하며, 건강보험 보조기기 급여와는 중복 적용이 제한될 수 있으므로 먼저 보훈청·보장구센터에서 지급·환급 여부를 확인하시길 권합니다. 상담해 드립니다.</p>
-          </article>
-        </div>
-
-        <h3 class="sub-title">2026년 기준액 및 내구연한</h3>
-        <div class="table-wrap reveal">
-          <table class="fact-table">
-            <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">2026년 장애인 보조기기 기준액 및 내구연한</caption>
-            <thead>
-              <tr>
-                <th scope="col">품목</th>
-                <th scope="col">구분</th>
-                <th scope="col">기준액</th>
-                <th scope="col">내구연한</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>수동휠체어</td><td>일반형</td><td class="num">480,000원</td><td>5년</td></tr>
-              <tr><td>수동휠체어</td><td>활동형</td><td class="num">1,000,000원</td><td>5년</td></tr>
-              <tr><td>수동휠체어</td><td>틸팅형·리클라이닝형</td><td class="num">800,000원</td><td>5년</td></tr>
-              <tr><td>수동휠체어</td><td>유모차형</td><td class="num">1,500,000원</td><td>5년</td></tr>
-              <tr><td>전동휠체어</td><td>가군</td><td class="num">2,360,000원</td><td>6년</td></tr>
-              <tr><td>전동휠체어</td><td>나군</td><td class="num">3,800,000원</td><td>6년</td></tr>
-              <tr><td>전동휠체어</td><td>다군</td><td class="num">3,800,000원</td><td>6년</td></tr>
-              <tr><td>의료용 스쿠터</td><td>—</td><td class="num">1,920,000원</td><td>6년</td></tr>
-              <tr><td>전동휠체어·의료용 스쿠터용 전지</td><td>2개 1세트</td><td class="num">190,000원</td><td>1년 6개월</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span><strong>지원금 계산 방식</strong> — 공단(기금) 부담금은 ①기준액, ②제품별 고시금액, ③실제 구입가 중 가장 낮은 금액의 90%(건강보험 일반) 또는 100%(차상위 본인부담경감·의료급여)입니다. 기준액과 고시금액을 넘는 금액은 본인 부담이므로, 구입 전에 제품의 고시금액과 기준액을 함께 확인하는 것이 좋습니다. 전동휠체어·전동스쿠터용 전지는 본체 구입 후 1년 6개월이 지나야 급여 대상이 됩니다.</span>
-        </div>
-
-        <div class="callout reveal" style="background:#FFF9EA;border-color:#F0DFAF;border-left-color:#C99A2E;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-          <span><strong>중복 지원 제한</strong> — 국가유공자, 산업재해 대상자, 장기요양수급자 등 다른 법령에 따라 보조기기에 상당하는 급여를 받을 수 있는 경우에는 건강보험 보조기기 급여가 제한될 수 있습니다. 국민건강보험공단(1577-1000)에 먼저 확인해 주세요.</span>
-        </div>
-
-        <p class="source-line">출처: 보건복지부고시 제2026-56호 별표 5(2026. 3. 25. 시행) · 국민건강보험공단 장애인보조기기 급여제도 안내 · 중앙보훈병원 보장구센터 국가유공자 보철구 지급규정</p>
-      </div>
-    </div>
-
-    <div class="section-note reveal">
-      <p><strong>정부지원이 처음이신가요?</strong> 처방전에 어떤 품목이 적혀 있는지 사진으로 보내 주시면, 어떤 절차와 서류가 필요한지 확인해 드립니다.</p>
-      <a class="btn btn-kakao" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-        카톡으로 처방전 문의하기
-      </a>
     </div>
   </div>
-</section>
-
-<!-- ================= SECTION 03: ABOUT ================= -->
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">03 · 회사소개</p>
-      <h2 id="about-title">20년간 휠체어만<br>연구·유통·수리해 온 회사</h2>
-      <p>메디타운은 2011년 경기도 광주시 초월읍에서 문을 연 이래, 휠체어 한 분야만 깊이 있게 다뤄 왔습니다. 팔기 위한 상담이 아니라, 오래 쓸 수 있게 돕는 상담을 원칙으로 합니다.</p>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-story reveal">
-        <p>메디타운은 20년 가까이 휠체어만 연구·유통·수리해 온 전문 회사입니다. 대형병원과 요양병원, 요양원, 보건소에 휠체어를 납품하고 병동 단위로 점검·수리해 온 경험이 저희의 기준입니다.</p>
-        <p>새 제품을 파는 것이 유리하지 않으면 수리부터 권합니다. 시트와 바퀴, 브레이크 상태를 직접 확인한 뒤 수리 가능 여부와 비용을 솔직하게 말씀드립니다. 1~2개월 정도 짧게 쓰실 거라면 보건소 대여가 더 나은 선택일 수 있다는 점도 먼저 안내해 드립니다.</p>
-        <p>브랜드가 다른 휠체어도 부품 상태를 확인해 수리합니다. 공장과 창고에 납품 대기 재고와 수리용 부품을 상시 보유하고 있어, 필요한 부품을 빠르게 찾을 수 있습니다.</p>
-        <blockquote>“수리가 이득이면 수리부터, 팔기 전에 상태부터 확인합니다.”<span>메디타운 상담 원칙</span></blockquote>
-      </div>
-
-      <aside class="spec-card reveal" aria-label="메디타운 사업자 개요">
-        <h3>회사 개요</h3>
-        <ul class="spec-rows">
-          <li><span class="k">상호</span><span class="v">메디타운 (MEDI+TOWN)</span></li>
-          <li><span class="k">대표</span><span class="v">김지훈</span></li>
-          <li><span class="k">사업자등록번호</span><span class="v">126-27-40198</span></li>
-          <li><span class="k">의료기기판매업</span><span class="v">제 2010-5540016-00022 호</span></li>
-          <li><span class="k">의료기기수리업</span><span class="v">제 2022-5540016-00001 호 (전동·일반휠체어)</span></li>
-          <li><span class="k">사업장</span><span class="v">경기도 광주시 초월읍 산이리 13-21</span></li>
-          <li><span class="k">참고</span><span class="v">명함상 13-18 / 공장·창고 초월읍</span></li>
-          <li><span class="k">대표전화</span><span class="v"><a href="tel:0507-1321-9054">0507-1321-9054</a></span></li>
-          <li><span class="k">유선·팩스</span><span class="v">031-769-9054</span></li>
-          <li><span class="k">카카오톡</span><span class="v"><a href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">1:1 오픈채팅</a></span></li>
-        </ul>
-      </aside>
-    </div>
-
-    <div class="gallery cols-2">
-      <button class="gallery-item reveal" type="button"
-        data-lightbox
-        data-full="images/hospital-factory-stock.jpg"
-        data-caption="공장에 대량으로 준비된 납품 대기 휠체어입니다."
-        aria-label="공장 재고 사진 확대 보기">
-        <span class="gallery-media">
-          <img src="images/hospital-factory-stock.jpg" width="1200" height="600" loading="lazy" alt="공장에 박스와 휠체어가 대량으로 쌓여 있는 모습">
-          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
-        </span>
-        <span class="gallery-body">
-          <span class="g-title"><span class="mini-tag">공장 재고</span>납품 대기 휠체어 상시 보유</span>
-          <span class="g-desc">병원·기관 납품을 기다리는 휠체어가 공장에 대량으로 준비되어 있습니다.</span>
-        </span>
-      </button>
-
-      <button class="gallery-item reveal" type="button"
-        data-lightbox
-        data-full="images/hospital-wheel-warehouse.jpg"
-        data-caption="수백 대 분량의 바퀴·부품을 상시 보유해 수리·교체에 바로 씁니다."
-        aria-label="부품 창고 사진 확대 보기">
-        <span class="gallery-media">
-          <img src="images/hospital-wheel-warehouse.jpg" width="1200" height="600" loading="lazy" alt="창고에 수백 대 분량의 휠체어 바퀴가 쌓여 있는 모습">
-          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
-        </span>
-        <span class="gallery-body">
-          <span class="g-title"><span class="mini-tag">부품 창고</span>수백 대 분량 바퀴·부품 보유</span>
-          <span class="g-desc">수리·교체에 필요한 바퀴와 부품을 창고에 상시 보유하고 있습니다.</span>
-        </span>
-      </button>
-
-      <button class="gallery-item reveal" type="button"
-        data-lightbox
-        data-full="images/repair-license-2022.jpg"
-        data-caption="경기도 광주시 의료기기 수리업 신고증 제 2022-5540016-00001 호 (수리대상: 전동휠체어, 일반휠체어)."
-        aria-label="의료기기 수리업 신고증 확대 보기">
-        <span class="gallery-media">
-          <img src="images/repair-license-2022.jpg" width="1074" height="1572" loading="lazy" style="object-fit:contain;background:#fff;" alt="메디타운 의료기기 수리업 신고증 제 2022-5540016-00001 호">
-          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
-        </span>
-        <span class="gallery-body">
-          <span class="g-title"><span class="mini-tag">정부 인증</span>의료기기 수리업 정식 신고 업소</span>
-          <span class="g-desc">제 2022-5540016-00001 호 — 전동휠체어·일반휠체어·배터리 정식 수리 인증 업체입니다.</span>
-        </span>
-      </button>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SECTION 04: CONTACT ================= -->
-<section class="contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">04 · 상담·문의</p>
-      <h2 id="contact-title">전화 한 통, 카톡 한 줄이면<br>충분합니다</h2>
-      <p>고장 부위 사진이나 처방전을 보내 주시면 수리 가능 여부·비용, 필요한 서류를 확인해 안내해 드립니다.</p>
-    </div>
-
-    <div class="contact-grid">
-      <div class="contact-card reveal">
-        <div>
-          <p class="contact-label">전화 문의</p>
-          <a class="phone-big" href="tel:0507-1321-9054">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            0507-1321-9054
-          </a>
-          <p class="contact-sub">유선·팩스 031-769-9054 · 휠체어 수리·AS, 병원·요양원 납품, 단체 출장 수리, 보조기기 정부지원 상담 모두 같은 번호로 연결됩니다.</p>
-        </div>
-
-        <div class="contact-actions">
-          <a class="btn btn-kakao btn-lg" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            카톡 1:1 오픈채팅
-          </a>
-          <a class="btn btn-ghost btn-lg" href="tel:0507-1321-9054">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            전화 연결하기
-          </a>
-        </div>
-        <p class="contact-sub" style="margin-top:-8px;">카톡으로 고장 사진을 보내주시면 수리 가능 여부와 비용을 바로 안내해 드립니다.</p>
-
-        <div class="address-block">
-          <p class="contact-label">사업장 주소</p>
-          <p class="address-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            경기도 광주시 초월읍 산이리 13-21
-          </p>
-          <p class="contact-sub">방문·출장 상담은 전화나 카톡으로 먼저 연락 주시면 일정을 잡아 드립니다. 네이버 지도에서 ‘메디타운’ 또는 아래 주소로 검색하실 수 있습니다.</p>
-          <div class="address-tools">
-            <button class="chip-btn" type="button" data-copy="경기도 광주시 초월읍 산이리 13-21">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-              주소 복사
-            </button>
-            <a class="chip-btn" href="https://map.naver.com/p/search/경기도 광주시 초월읍 산이리 13-21" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
-            <a class="chip-btn" href="https://map.kakao.com/?q=경기도 광주시 초월읍 산이리 13-21" target="_blank" rel="noopener noreferrer">카카오맵에서 보기</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="biz-card reveal">
-        <h3>사업자 정보</h3>
-        <ul class="biz-list">
-          <li><span class="k">상호</span><span class="v">메디타운 (MEDI+TOWN)</span></li>
-          <li><span class="k">대표</span><span class="v">김지훈</span></li>
-          <li><span class="k">사업자등록번호</span><span class="v">126-27-40198</span></li>
-          <li><span class="k">의료기기판매업</span><span class="v">제 2010-5540016-00022 호</span></li>
-          <li><span class="k">의료기기수리업</span><span class="v">제 2022-5540016-00001 호 (전동·일반휠체어)</span></li>
-          <li><span class="k">사업장</span><span class="v">경기도 광주시 초월읍 산이리 13-21</span></li>
-          <li><span class="k">전화</span><span class="v"><a href="tel:0507-1321-9054">0507-1321-9054</a></span></li>
-          <li><span class="k">유선·팩스</span><span class="v">031-769-9054</span></li>
-          <li><span class="k">카카오톡</span><span class="v"><a href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">1:1 오픈채팅</a></span></li>
-        </ul>
-        <p class="biz-note">수리 비용·납품 견적·제품 가격은 상태와 수량에 따라 달라지므로 상담 후 안내해 드립니다. 모든 안내는 과장 없이 필요한 내용만 말씀드립니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SECTION 05: CLIENTS ================= -->
-<section class="section" id="clients" aria-labelledby="clients-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="eyebrow">05 · 현재 납품실적</p>
-      <h2 id="clients-title">지금도 이어지고 있는<br>병원 납품·관리 실적</h2>
-      <p>개원 납품부터 지속 관리까지, 메디타운이 실제로 휠체어를 납품하고 관리하고 있는 기관입니다.</p>
-    </div>
-
-    <div class="stat-row reveal">
-      <div class="stat">
-        <p class="stat-num">20<span>년</span></p>
-        <p class="stat-label">병원·요양원·보건소 휠체어 납품 및 수리 경력</p>
-      </div>
-      <div class="stat">
-        <p class="stat-num">500<span>여 곳</span></p>
-        <p class="stat-label">전국 의료기상사에 휠체어 공급</p>
-      </div>
-      <div class="stat">
-        <p class="stat-num">7<span>개 병원</span></p>
-        <p class="stat-label">국제성모·인천성모·분당제생·국군수도병원 등 개원 납품·지속 관리</p>
-      </div>
-    </div>
-
-    <div class="client-grid">
-      <article class="client-card reveal">
-        <span class="client-badge open">개원 납품</span>
-        <h3 class="client-name">국제성모병원</h3>
-        <p class="client-desc">개원 시 휠체어 납품</p>
-      </article>
-      <article class="client-card reveal">
-        <span class="client-badge">납품</span>
-        <h3 class="client-name">인천성모병원</h3>
-        <p class="client-desc">병원용 휠체어 납품</p>
-      </article>
-      <article class="client-card reveal">
-        <span class="client-badge">납품</span>
-        <h3 class="client-name">분당제생병원</h3>
-        <p class="client-desc">병원용 휠체어 납품</p>
-      </article>
-      <article class="client-card reveal">
-        <span class="client-badge open">개원 납품</span>
-        <h3 class="client-name">서초참요양병원</h3>
-        <p class="client-desc">개원 시 휠체어 납품</p>
-      </article>
-      <article class="client-card reveal">
-        <span class="client-badge open">개원 납품</span>
-        <h3 class="client-name">강남구립요양병원</h3>
-        <p class="client-desc">개원 시 휠체어 납품</p>
-      </article>
-      <article class="client-card reveal">
-        <span class="client-badge open">개원 납품</span>
-        <h3 class="client-name">송파참요양병원</h3>
-        <p class="client-desc">개원 시 휠체어 납품</p>
-      </article>
-      <article class="client-card reveal">
-        <span class="client-badge open">지속 관리</span>
-        <h3 class="client-name">국군수도병원</h3>
-        <p class="client-desc">휠체어 관리 중</p>
-      </article>
-      <article class="client-card reveal">
-        <span class="client-badge open">지속 관리</span>
-        <h3 class="client-name">기타 개인 병원</h3>
-        <p class="client-desc">지속 관리 중</p>
-      </article>
-      <article class="client-card is-feature reveal">
-        <span class="client-badge">공급</span>
-        <h3 class="client-name">전국 500여 의료기상사</h3>
-        <p class="client-desc">휠체어 공급 중</p>
-      </article>
-      <article class="client-card is-feature reveal">
-        <span class="client-badge">납품</span>
-        <h3 class="client-name">전국 대학병원</h3>
-        <p class="client-desc">MRI실 전용 휠체어 납품</p>
-      </article>
-    </div>
-
-    <div class="gallery cols-2">
-      <button class="gallery-item reveal pos-high" type="button"
-        data-lightbox
-        data-full="images/hospital-ward-401.jpg"
-        data-caption="401·2병동 간호 스테이션 앞에 납품한 휠체어."
-        aria-label="병동 간호 스테이션 앞 납품 사진 확대 보기">
-        <span class="gallery-media">
-          <img src="images/hospital-ward-401.jpg" width="1200" height="676" loading="lazy" alt="병원 간호 스테이션 앞에 나란히 납품된 휠체어들">
-          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
-        </span>
-        <span class="gallery-body">
-          <span class="g-title"><span class="mini-tag">납품</span>401·2병동 간호 스테이션 앞 납품</span>
-          <span class="g-desc">간호 스테이션 앞에 휠체어를 정리해 납품했습니다.</span>
-        </span>
-      </button>
-
-      <button class="gallery-item reveal pos-high" type="button"
-        data-lightbox
-        data-full="images/hospital-ward-505.jpg"
-        data-caption="505병동 새 시트 세팅 완료."
-        aria-label="505병동 새 시트 세팅 완료 사진 확대 보기">
-        <span class="gallery-media">
-          <img src="images/hospital-ward-505.jpg" width="676" height="1200" loading="lazy" alt="병동 복도에 새 파란색 시트를 세팅한 휠체어들이 서 있는 모습">
-          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
-        </span>
-        <span class="gallery-body">
-          <span class="g-title"><span class="mini-tag">시트</span>505병동 새 시트 세팅 완료</span>
-          <span class="g-desc">병동 휠체어 전체에 새 시트를 세팅해 드렸습니다.</span>
-        </span>
-      </button>
-
-      <button class="gallery-item reveal pos-high" type="button"
-        data-lightbox
-        data-full="images/hospital-corridor-fleet.jpg"
-        data-caption="병동 복도에 있는 휠체어를 한 번에 정비·관리합니다."
-        aria-label="병동 복도 단체 수리·관리 사진 확대 보기">
-        <span class="gallery-media">
-          <img src="images/hospital-corridor-fleet.jpg" width="676" height="1200" loading="lazy" alt="병원 복도를 따라 줄지어 서 있는 휠체어들">
-          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
-        </span>
-        <span class="gallery-body">
-          <span class="g-title"><span class="mini-tag">단체</span>병동 복도 단체 수리·관리</span>
-          <span class="g-desc">여러 대를 한 번에 점검하고 정비합니다.</span>
-        </span>
-      </button>
-
-      <button class="gallery-item reveal" type="button"
-        data-lightbox
-        data-full="images/hospital-hallway-repair.jpg"
-        data-caption="병원 복도에서 진행한 출장 수리 현장."
-        aria-label="병원 복도 출장 수리 사진 확대 보기">
-        <span class="gallery-media">
-          <img src="images/hospital-hallway-repair.jpg" width="1200" height="676" loading="lazy" alt="병원 복도에 놓인 여러 대의 휠체어를 출장 수리하는 현장">
-          <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>
-        </span>
-        <span class="gallery-body">
-          <span class="g-title"><span class="mini-tag">출장</span>병원 복도 출장 수리</span>
-          <span class="g-desc">기관을 직접 찾아가 현장에서 수리해 드립니다.</span>
-        </span>
-      </button>
-    </div>
-
-    <div class="section-note reveal">
-      <p><strong>병원·요양원·보건소 단체 납품과 출장 수리</strong> — 보유 대수와 수리할 부위를 알려 주시면 견적과 일정을 안내해 드립니다.</p>
-      <a class="btn btn-brand" href="tel:0507-1321-9054">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-        납품·출장 수리 문의
-      </a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <a class="footer-brand brand" href="#top" aria-label="메디타운 맨 위로">
-        <img class="brand-mark" src="images/meditown-logo.png" alt="메디타운 MEDI+TOWN 로고">
-        <span class="brand-text">
-          <span class="brand-name">메디타운</span>
-          <span class="brand-sub">20년 휠체어 전문 · 병원 납품·직접 수리</span>
-        </span>
-      </a>
-      <nav class="footer-links" aria-label="바닥글 메뉴">
-        <a href="#shop">휠체어쇼핑몰</a>
-        <a href="#support">보조기기 정부지원</a>
-        <a href="#about">회사소개</a>
-        <a href="#contact">상담·문의</a>
-        <a href="#clients">현재 납품실적</a>
-      </nav>
-    </div>
-    <div class="footer-info">
-      <p><strong>메디타운</strong> · 대표 김지훈 · 사업자등록번호 126-27-40198 · 의료기기판매업 신고 제 2010-5540016-00022 호 · 의료기기수리업 신고 제 2022-5540016-00001 호</p>
-      <p>사업장: 경기도 광주시 초월읍 산이리 13-21 · 전화: <a href="tel:0507-1321-9054" style="color:#C7DCE4;">0507-1321-9054</a> · 유선·팩스: 031-769-9054 · 카카오톡: <a href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer" style="color:#C7DCE4;">1:1 오픈채팅</a></p>
-    </div>
-    <p class="footer-disclaimer">본 홈페이지의 제품 정보는 구매 전 참고용이며, 의료기기의 사용은 반드시 의사·전문가와 상담하시기 바랍니다. 보조기기 정부지원 금액과 절차는 보건복지부고시 및 국민건강보험공단·지자체 안내를 기준으로 정리한 것으로, 실제 급여 여부와 지급액은 공단(지자체) 심사 결과에 따라 달라질 수 있습니다. 제품의 효능·효과를 보장하지 않으며, 가격·재고·수리 가능 여부는 상담을 통해 안내해 드립니다.</p>
-    <p class="footer-copy">© 2026 메디타운. All rights reserved.</p>
-  </div>
-</footer>
-
-<!-- ================= MOBILE CTA ================= -->
-<div class="mobile-cta" role="region" aria-label="빠른 상담">
-  <a class="btn btn-brand" href="tel:0507-1321-9054" aria-label="0507-1321-9054로 전화 문의">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-    0507-1321-9054 전화
-  </a>
-  <a class="btn btn-kakao" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-    💬 카톡 오픈채팅
-  </a>
 </div>
 
 <!-- ================= LIGHTBOX ================= -->
@@ -2192,18 +2393,66 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
     activateTab(selected.getAttribute('aria-controls'));
   });
 
+  /* ---------- Shop Modal (1-cut entry) ---------- */
+  var shopModal = document.getElementById('shopModal');
+  var shopModalBody = document.getElementById('shopModalBody');
+  var shopModalClose = document.getElementById('shopModalClose');
+  function openShopModal(panelId) {
+    if (!shopModal) return;
+    activateTab(panelId || 'panel-shop-manual');
+    shopModal.classList.add('open');
+    shopModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (shopModalBody) shopModalBody.scrollTop = 0;
+  }
+  function closeShopModal() {
+    if (!shopModal) return;
+    shopModal.classList.remove('open');
+    shopModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-open-shop]')).forEach(function (el) {
+    el.addEventListener('click', function () {
+      openShopModal(el.getAttribute('data-open-shop'));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openShopModal(el.getAttribute('data-open-shop'));
+      }
+    });
+  });
+  if (shopModalClose) shopModalClose.addEventListener('click', closeShopModal);
+  if (shopModal) {
+    shopModal.addEventListener('click', function (e) {
+      if (e.target === shopModal) closeShopModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && shopModal && shopModal.classList.contains('open')) {
+      var lbEl = document.getElementById('lightbox');
+      if (!lbEl || !lbEl.classList.contains('open')) closeShopModal();
+    }
+  });
+
   /* ---------- Links that jump to a tab panel ---------- */
   Array.prototype.slice.call(document.querySelectorAll('a[href^="#panel-"]')).forEach(function (a) {
-    a.addEventListener('click', function () {
+    a.addEventListener('click', function (e) {
       var id = a.getAttribute('href').slice(1);
       var panel = document.getElementById(id);
       if (!panel) return;
-      activateTab(id);
-      // default anchor navigation scrolls to the panel (scroll-margin-top applies)
+      if (id.indexOf('panel-shop-') === 0) {
+        e.preventDefault();
+        openShopModal(id);
+      } else {
+        activateTab(id);
+      }
     });
   });
   if (location.hash && location.hash.indexOf('#panel-') === 0) {
-    activateTab(location.hash.slice(1));
+    var hid = location.hash.slice(1);
+    if (hid.indexOf('panel-shop-') === 0) openShopModal(hid);
+    else activateTab(hid);
   }
 
   /* ---------- Scroll spy for main nav ---------- */
