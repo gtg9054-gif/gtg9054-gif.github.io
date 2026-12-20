@@ -901,6 +901,29 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
   .shop-modal-body{padding:16px 14px 36px;}
 }
 
+
+.support-visual-box{
+  padding:24px 22px;
+  background:linear-gradient(145deg,#eef7f9 0%,#f7fbfc 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+  cursor:pointer;
+}
+.support-kpi{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.support-kpi strong{font-size:15px;color:var(--ink);}
+.support-kpi span{font-size:14px;font-weight:800;color:var(--brand-dark);white-space:nowrap;}
+
 </style>
 </head>
 <body>
@@ -1094,181 +1117,35 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
       <span><strong>안내 기준</strong> — 아래 내용은 2026년 3월 25일 시행 보건복지부고시 제2026-56호(장애인보조기기 보험급여 기준 등 세부사항)와 국민건강보험공단 안내를 기준으로 정리했습니다. 실제 급여 여부와 지급액은 처방 내용과 공단(또는 지자체) 심사로 결정되므로, 구입 전에 꼭 확인해 주세요.</span>
     </div>
 
-    <div class="tabs reveal" data-tabs>
-      <div class="tab-list" role="tablist" aria-label="보조기기 정부지원 안내 분류">
-        <button class="tab-btn" type="button" role="tab" id="tab-support-steps" aria-controls="panel-support-steps" aria-selected="true" tabindex="0"><span class="tab-num">01</span>보조기기 신청절차</button>
-        <button class="tab-btn" type="button" role="tab" id="tab-support-docs" aria-controls="panel-support-docs" aria-selected="false" tabindex="-1"><span class="tab-num">02</span>보조기기 청구서류</button>
-        <button class="tab-btn" type="button" role="tab" id="tab-support-eligibility" aria-controls="panel-support-eligibility" aria-selected="false" tabindex="-1"><span class="tab-num">03</span>자격조건</button>
+    <div class="shop-entry-card reveal" id="supportEntryCard">
+      <div class="support-visual-box" data-open-support="panel-support-steps" role="button" tabindex="0" aria-label="보조기기 정부지원 안내 전체 보기">
+        <div class="support-kpi">
+          <strong>건강보험 가입자</strong>
+          <span>공단 90% · 본인 10%</span>
+        </div>
+        <div class="support-kpi">
+          <strong>기초수급 · 차상위</strong>
+          <span>100% 지원 · 본인 0원</span>
+        </div>
+        <div class="support-kpi">
+          <strong>적용 기준</strong>
+          <span>2026년 3월 고시 (제2026-56호)</span>
+        </div>
       </div>
-
-      <!-- ---------- Panel: 신청절차 ---------- -->
-      <div class="tab-panel" role="tabpanel" id="panel-support-steps" aria-labelledby="tab-support-steps">
-        <p class="panel-lead">처방전 발급부터 환급금 입금까지 네 단계입니다. <strong>전동휠체어·전동스쿠터는 구입 전 사전승인이 반드시 필요</strong>하고, 일반형 수동휠체어는 사전승인 없이 처방전으로 구입한 뒤 청구합니다.</p>
-
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">1</span>
-            <div class="step-body">
-              <span class="step-tag">진료 · 처방</span>
-              <h4>전문의 진료 및 보조기기 처방전 발급</h4>
-              <p>장애 유형과 상태에 맞는 전문의(지체·뇌병변 장애는 재활의학과·정형외과·신경외과·신경과·외과, 심장·호흡기 장애는 해당 내과 포함)가 진료 후 보조기기 처방전을 발급합니다. 처방전 유효기간은 발급일부터 6개월이며, 전동휠체어·전동스쿠터 등 일부 품목은 검사 결과지가 함께 첨부됩니다.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">2</span>
-            <div class="step-body">
-              <span class="step-tag">구입 전 필수</span>
-              <h4>사전승인 — 전동휠체어·전동스쿠터는 필수</h4>
-              <p><strong>건강보험:</strong> 전동휠체어(가·나·다군), 의료용 스쿠터, 활동형·틸팅형·리클라이닝형·유모차형 수동휠체어, 자세보조용구, 이동식전동리프트, 몸통지지보행차는 구입 전에 국민건강보험공단에 ‘보조기기 급여 사전 승인 신청서’(별지 제24호서식)와 처방전을 제출해 승인을 받아야 합니다(처리기간 7일). 일반형 수동휠체어는 사전승인 없이 처방전으로 구입한 뒤 청구합니다.<br><strong>의료급여(기초생활수급자 등):</strong> 지팡이·목발·흰지팡이·전지를 제외한 모든 품목을 구입 전에 주민센터·시·군·구청에 신청해 ‘적격 통보’를 받아야 합니다.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">3</span>
-            <div class="step-body">
-              <span class="step-tag">구입 · 서류 수령</span>
-              <h4>메디타운 구입 및 세금계산서·바코드 사진 수령</h4>
-              <p>공단에 등록된 업소와 등록 제품에서 구입해야 급여가 인정됩니다. 세금계산서(또는 현금영수증·카드전표), 표준코드와 바코드가 보이는 제품 사진, 처방전을 챙겨 드립니다. 급여 결정 통보일로부터 6개월 이내에 구입해야 합니다.</p>
-            </div>
-          </li>
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">4</span>
-            <div class="step-body">
-              <span class="step-tag">청구 · 환급</span>
-              <h4>지급청구서 제출 및 환급금 입금</h4>
-              <p>건강보험 가입자는 국민건강보험공단(지사)에, 의료급여 수급자는 주민센터·시·군·구청에 지급청구서와 서류를 제출합니다. 심사 후 공단(기금) 부담금이 신청인 또는 판매업소 계좌로 입금됩니다. 보조기기 검수확인서는 자세보조용구만 해당하며, 수동·전동휠체어와 전동스쿠터는 제출 대상에서 면제됩니다.</p>
-            </div>
-          </li>
-        </ol>
-
-        <div class="callout reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-          <span><strong>메디타운이 돕는 부분</strong> — 처방전에 적힌 품목 확인, 등록 제품·등록 업소 여부 확인, 세금계산서·바코드 사진 등 청구 서류 안내까지 함께 도와드립니다. 다만 최종 급여 결정과 지급은 국민건강보험공단 또는 지자체가 합니다.</span>
+      <div class="shop-entry-body">
+        <span class="tag-pill" style="align-self:flex-start;">한눈에 열어보는 정부지원</span>
+        <h3>보조기기 정부지원 절차·서류·자격</h3>
+        <p>처방전 발급, 전동 사전승인, 건강보험·의료급여별 청구서류, 2026년 기준액까지 아래 버튼을 누르면 한 화면에서 차근차근 보실 수 있습니다.</p>
+        <div class="shop-entry-cats" aria-label="정부지원 항목 바로 열기">
+          <button class="shop-cat-chip" type="button" data-open-support="panel-support-steps">01 신청절차</button>
+          <button class="shop-cat-chip" type="button" data-open-support="panel-support-docs">02 청구서류</button>
+          <button class="shop-cat-chip" type="button" data-open-support="panel-support-eligibility">03 자격조건·기준액</button>
         </div>
-        <p class="source-line">출처: 국민건강보험공단 장애인보조기기 급여 안내 · 보건복지부고시 제2026-56호 · 「국민건강보험법」 시행규칙 제26조 · 「의료급여법」 시행규칙 제25조</p>
+        <div class="shop-entry-cta">
+          <button class="btn btn-brand btn-lg" type="button" data-open-support="panel-support-steps">정부지원 안내 보기 →</button>
+          <a class="btn btn-kakao btn-lg" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">카톡 처방전 문의</a>
+        </div>
       </div>
-
-      <!-- ---------- Panel: 청구서류 ---------- -->
-      <div class="tab-panel" role="tabpanel" id="panel-support-docs" aria-labelledby="tab-support-docs" hidden>
-        <p class="panel-lead">가입자 유형에 따라 <strong>지원 비율과 청구 창구가 다릅니다.</strong> 아래 목록은 휠체어·전동스쿠터 신청 시 기본적으로 준비해야 하는 서류입니다.</p>
-
-        <div class="doc-grid">
-          <article class="doc-card reveal">
-            <span class="doc-badge">공단 90% 부담 · 본인 10%</span>
-            <h4>건강보험 가입자</h4>
-            <p class="doc-sub">기준액·제품별 고시금액·실제 구입가 중 가장 낮은 금액의 90%를 공단이 부담합니다. 차상위 본인부담경감 대상자는 100%를 지원받습니다.</p>
-            <ul class="doc-list">
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여비 지급청구서</strong> (별지 제21호서식)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 처방전</strong> (별지 제22호의2서식 등) 및 해당 검사 결과지</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 검수확인서</strong> — 자세보조용구만 해당 (수동·전동휠체어, 전동스쿠터는 면제)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>세금계산서</strong> 또는 현금영수증·카드전표 (카드전표는 거래명세서 포함)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>표준코드·바코드가 보이는 제품 사진</strong> 1장</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>통장 사본</strong> (계좌로 환급받을 때)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>사전승인 품목</strong>: 보조기기 급여 사전 승인 신청서(별지 제24호서식)와 승인 통보 (구입 전)</span></li>
-            </ul>
-            <p class="doc-note">청구 창구: 국민건강보험공단(지사) · 대표전화 1577-1000</p>
-          </article>
-
-          <article class="doc-card reveal">
-            <span class="doc-badge alt">의료급여기금 100% 부담 · 기준액 내 본인부담 없음</span>
-            <h4>기초생활수급자 · 의료급여 수급자</h4>
-            <p class="doc-sub">의료급여 1·2종 수급권자는 구분 없이 기준액·고시금액·실구입가 중 가장 낮은 금액을 기금에서 100% 부담합니다. 기준액을 넘는 금액은 본인 부담입니다.</p>
-            <ul class="doc-list">
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여신청서</strong> (별지 제13호서식)와 처방전 — 구입 전 시·군·구청(주민센터) 제출</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>시·군·구청 적격 통보서</strong> (급여 결정 통보)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 처방전</strong> (사전 신청 시 제출, 구입 시 지참)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>세금계산서</strong></span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 검수확인서</strong> — 해당 품목만 (휠체어·전동스쿠터는 면제)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여비 지급청구서</strong> (별지 제14호의5서식)</span></li>
-              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>통장 사본</strong> (계좌 입금 시)</span></li>
-            </ul>
-            <p class="doc-note">청구 창구: 거주지 관할 주민센터·시·군·구청</p>
-          </article>
-        </div>
-
-        <div class="callout reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span><strong>차상위계층이라면</strong> — 차상위 본인부담경감 대상자는 건강보험 가입자이므로 국민건강보험공단에 청구하며, 최저금액의 100%를 공단이 부담합니다(본인부담 없음). 어느 경우든 기준액·고시금액을 초과하는 금액은 본인 부담입니다.</span>
-        </div>
-
-        <p class="source-line">출처: 국민건강보험공단 장애인보조기기 급여 안내 · 「국민건강보험법」 시행규칙 제26조·별표 7 · 「의료급여법」 시행규칙 제25조 · 보건복지부고시 제2026-56호</p>
-      </div>
-
-      <!-- ---------- Panel: 자격조건 ---------- -->
-      <div class="tab-panel" role="tabpanel" id="panel-support-eligibility" aria-labelledby="tab-support-eligibility" hidden>
-        <p class="panel-lead">지원 대상은 <strong>장애인복지법에 따라 등록한 장애인</strong> 중 해당 보조기기의 세부 인정기준을 충족하는 분입니다. 최종 대상 여부는 전문의 처방과 공단(또는 지자체) 심사로 결정됩니다.</p>
-
-        <div class="info-grid">
-          <article class="info-card reveal">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-            </div>
-            <h4>등록 장애인</h4>
-            <p>장애인복지법에 따라 등록된 지체·뇌병변·심장·호흡기 장애인 중 해당 장애 유형의 의학적 기준을 충족하고 전문의가 필요를 인정해야 합니다. 전동휠체어·전동스쿠터는 팔 근력·보행능력·인지 및 조작능력 기준을 함께 확인합니다.</p>
-          </article>
-
-          <article class="info-card reveal">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
-            </div>
-            <h4>내구연한</h4>
-            <p>같은 유형의 보조기기는 정해진 내구연한 안에 1인당 1회 지원받습니다. 수동휠체어 5년, 전동휠체어·전동스쿠터 6년, 전동휠체어·전동스쿠터용 전지는 1년 6개월입니다. 장애 상태가 크게 달라진 경우 전문의 처방으로 다시 인정될 수 있습니다.</p>
-          </article>
-
-          <article class="info-card reveal">
-            <div class="info-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-            </div>
-            <h4>국가유공자</h4>
-            <p>국가유공자는 보훈(지)청과 보훈병원 보장구센터를 통해 보철구(휠체어) 지급 절차를 진행합니다. 보훈병원 처방전이 필요하며, 건강보험 보조기기 급여와는 중복 적용이 제한될 수 있으므로 먼저 보훈청·보장구센터에서 지급·환급 여부를 확인하시길 권합니다. 상담해 드립니다.</p>
-          </article>
-        </div>
-
-        <h3 class="sub-title">2026년 기준액 및 내구연한</h3>
-        <div class="table-wrap reveal">
-          <table class="fact-table">
-            <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">2026년 장애인 보조기기 기준액 및 내구연한</caption>
-            <thead>
-              <tr>
-                <th scope="col">품목</th>
-                <th scope="col">구분</th>
-                <th scope="col">기준액</th>
-                <th scope="col">내구연한</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>수동휠체어</td><td>일반형</td><td class="num">480,000원</td><td>5년</td></tr>
-              <tr><td>수동휠체어</td><td>활동형</td><td class="num">1,000,000원</td><td>5년</td></tr>
-              <tr><td>수동휠체어</td><td>틸팅형·리클라이닝형</td><td class="num">800,000원</td><td>5년</td></tr>
-              <tr><td>수동휠체어</td><td>유모차형</td><td class="num">1,500,000원</td><td>5년</td></tr>
-              <tr><td>전동휠체어</td><td>가군</td><td class="num">2,360,000원</td><td>6년</td></tr>
-              <tr><td>전동휠체어</td><td>나군</td><td class="num">3,800,000원</td><td>6년</td></tr>
-              <tr><td>전동휠체어</td><td>다군</td><td class="num">3,800,000원</td><td>6년</td></tr>
-              <tr><td>의료용 스쿠터</td><td>—</td><td class="num">1,920,000원</td><td>6년</td></tr>
-              <tr><td>전동휠체어·의료용 스쿠터용 전지</td><td>2개 1세트</td><td class="num">190,000원</td><td>1년 6개월</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span><strong>지원금 계산 방식</strong> — 공단(기금) 부담금은 ①기준액, ②제품별 고시금액, ③실제 구입가 중 가장 낮은 금액의 90%(건강보험 일반) 또는 100%(차상위 본인부담경감·의료급여)입니다. 기준액과 고시금액을 넘는 금액은 본인 부담이므로, 구입 전에 제품의 고시금액과 기준액을 함께 확인하는 것이 좋습니다. 전동휠체어·전동스쿠터용 전지는 본체 구입 후 1년 6개월이 지나야 급여 대상이 됩니다.</span>
-        </div>
-
-        <div class="callout reveal" style="background:#FFF9EA;border-color:#F0DFAF;border-left-color:#C99A2E;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-          <span><strong>중복 지원 제한</strong> — 국가유공자, 산업재해 대상자, 장기요양수급자 등 다른 법령에 따라 보조기기에 상당하는 급여를 받을 수 있는 경우에는 건강보험 보조기기 급여가 제한될 수 있습니다. 국민건강보험공단(1577-1000)에 먼저 확인해 주세요.</span>
-        </div>
-
-        <p class="source-line">출처: 보건복지부고시 제2026-56호 별표 5(2026. 3. 25. 시행) · 국민건강보험공단 장애인보조기기 급여제도 안내 · 중앙보훈병원 보장구센터 국가유공자 보철구 지급규정</p>
-      </div>
-    </div>
-
-    <div class="section-note reveal">
-      <p><strong>정부지원이 처음이신가요?</strong> 처방전에 어떤 품목이 적혀 있는지 사진으로 보내 주시면, 어떤 절차와 서류가 필요한지 확인해 드립니다.</p>
-      <a class="btn btn-kakao" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-        카톡으로 처방전 문의하기
-      </a>
     </div>
   </div>
 </section>
@@ -2337,6 +2214,197 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
   </div>
 </div>
 
+<!-- ================= SUPPORT MODAL ================= -->
+<div class="shop-modal" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalHeading" aria-hidden="true">
+  <div class="shop-modal-sheet">
+    <div class="shop-modal-head">
+      <div class="shop-modal-title">
+        <strong id="supportModalHeading">보조기기 정부지원 안내</strong>
+        <span>2026년 3월 시행 보건복지부고시 제2026-56호 기준 · 카톡/전화 무료 상담</span>
+      </div>
+      <button class="shop-modal-close" id="supportModalClose" type="button" aria-label="정부지원 안내 닫기">✕ 닫기</button>
+    </div>
+    <div class="shop-modal-body" id="supportModalBody">
+      <div class="tabs reveal" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="보조기기 정부지원 안내 분류">
+        <button class="tab-btn" type="button" role="tab" id="tab-support-steps" aria-controls="panel-support-steps" aria-selected="true" tabindex="0"><span class="tab-num">01</span>보조기기 신청절차</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-support-docs" aria-controls="panel-support-docs" aria-selected="false" tabindex="-1"><span class="tab-num">02</span>보조기기 청구서류</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-support-eligibility" aria-controls="panel-support-eligibility" aria-selected="false" tabindex="-1"><span class="tab-num">03</span>자격조건</button>
+      </div>
+
+      <!-- ---------- Panel: 신청절차 ---------- -->
+      <div class="tab-panel" role="tabpanel" id="panel-support-steps" aria-labelledby="tab-support-steps">
+        <p class="panel-lead">처방전 발급부터 환급금 입금까지 네 단계입니다. <strong>전동휠체어·전동스쿠터는 구입 전 사전승인이 반드시 필요</strong>하고, 일반형 수동휠체어는 사전승인 없이 처방전으로 구입한 뒤 청구합니다.</p>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div class="step-body">
+              <span class="step-tag">진료 · 처방</span>
+              <h4>전문의 진료 및 보조기기 처방전 발급</h4>
+              <p>장애 유형과 상태에 맞는 전문의(지체·뇌병변 장애는 재활의학과·정형외과·신경외과·신경과·외과, 심장·호흡기 장애는 해당 내과 포함)가 진료 후 보조기기 처방전을 발급합니다. 처방전 유효기간은 발급일부터 6개월이며, 전동휠체어·전동스쿠터 등 일부 품목은 검사 결과지가 함께 첨부됩니다.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div class="step-body">
+              <span class="step-tag">구입 전 필수</span>
+              <h4>사전승인 — 전동휠체어·전동스쿠터는 필수</h4>
+              <p><strong>건강보험:</strong> 전동휠체어(가·나·다군), 의료용 스쿠터, 활동형·틸팅형·리클라이닝형·유모차형 수동휠체어, 자세보조용구, 이동식전동리프트, 몸통지지보행차는 구입 전에 국민건강보험공단에 ‘보조기기 급여 사전 승인 신청서’(별지 제24호서식)와 처방전을 제출해 승인을 받아야 합니다(처리기간 7일). 일반형 수동휠체어는 사전승인 없이 처방전으로 구입한 뒤 청구합니다.<br><strong>의료급여(기초생활수급자 등):</strong> 지팡이·목발·흰지팡이·전지를 제외한 모든 품목을 구입 전에 주민센터·시·군·구청에 신청해 ‘적격 통보’를 받아야 합니다.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div class="step-body">
+              <span class="step-tag">구입 · 서류 수령</span>
+              <h4>메디타운 구입 및 세금계산서·바코드 사진 수령</h4>
+              <p>공단에 등록된 업소와 등록 제품에서 구입해야 급여가 인정됩니다. 세금계산서(또는 현금영수증·카드전표), 표준코드와 바코드가 보이는 제품 사진, 처방전을 챙겨 드립니다. 급여 결정 통보일로부터 6개월 이내에 구입해야 합니다.</p>
+            </div>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div class="step-body">
+              <span class="step-tag">청구 · 환급</span>
+              <h4>지급청구서 제출 및 환급금 입금</h4>
+              <p>건강보험 가입자는 국민건강보험공단(지사)에, 의료급여 수급자는 주민센터·시·군·구청에 지급청구서와 서류를 제출합니다. 심사 후 공단(기금) 부담금이 신청인 또는 판매업소 계좌로 입금됩니다. 보조기기 검수확인서는 자세보조용구만 해당하며, 수동·전동휠체어와 전동스쿠터는 제출 대상에서 면제됩니다.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="callout reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          <span><strong>메디타운이 돕는 부분</strong> — 처방전에 적힌 품목 확인, 등록 제품·등록 업소 여부 확인, 세금계산서·바코드 사진 등 청구 서류 안내까지 함께 도와드립니다. 다만 최종 급여 결정과 지급은 국민건강보험공단 또는 지자체가 합니다.</span>
+        </div>
+        <p class="source-line">출처: 국민건강보험공단 장애인보조기기 급여 안내 · 보건복지부고시 제2026-56호 · 「국민건강보험법」 시행규칙 제26조 · 「의료급여법」 시행규칙 제25조</p>
+      </div>
+
+      <!-- ---------- Panel: 청구서류 ---------- -->
+      <div class="tab-panel" role="tabpanel" id="panel-support-docs" aria-labelledby="tab-support-docs" hidden>
+        <p class="panel-lead">가입자 유형에 따라 <strong>지원 비율과 청구 창구가 다릅니다.</strong> 아래 목록은 휠체어·전동스쿠터 신청 시 기본적으로 준비해야 하는 서류입니다.</p>
+
+        <div class="doc-grid">
+          <article class="doc-card reveal">
+            <span class="doc-badge">공단 90% 부담 · 본인 10%</span>
+            <h4>건강보험 가입자</h4>
+            <p class="doc-sub">기준액·제품별 고시금액·실제 구입가 중 가장 낮은 금액의 90%를 공단이 부담합니다. 차상위 본인부담경감 대상자는 100%를 지원받습니다.</p>
+            <ul class="doc-list">
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여비 지급청구서</strong> (별지 제21호서식)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 처방전</strong> (별지 제22호의2서식 등) 및 해당 검사 결과지</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 검수확인서</strong> — 자세보조용구만 해당 (수동·전동휠체어, 전동스쿠터는 면제)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>세금계산서</strong> 또는 현금영수증·카드전표 (카드전표는 거래명세서 포함)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>표준코드·바코드가 보이는 제품 사진</strong> 1장</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>통장 사본</strong> (계좌로 환급받을 때)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>사전승인 품목</strong>: 보조기기 급여 사전 승인 신청서(별지 제24호서식)와 승인 통보 (구입 전)</span></li>
+            </ul>
+            <p class="doc-note">청구 창구: 국민건강보험공단(지사) · 대표전화 1577-1000</p>
+          </article>
+
+          <article class="doc-card reveal">
+            <span class="doc-badge alt">의료급여기금 100% 부담 · 기준액 내 본인부담 없음</span>
+            <h4>기초생활수급자 · 의료급여 수급자</h4>
+            <p class="doc-sub">의료급여 1·2종 수급권자는 구분 없이 기준액·고시금액·실구입가 중 가장 낮은 금액을 기금에서 100% 부담합니다. 기준액을 넘는 금액은 본인 부담입니다.</p>
+            <ul class="doc-list">
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여신청서</strong> (별지 제13호서식)와 처방전 — 구입 전 시·군·구청(주민센터) 제출</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>시·군·구청 적격 통보서</strong> (급여 결정 통보)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 처방전</strong> (사전 신청 시 제출, 구입 시 지참)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>세금계산서</strong></span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 검수확인서</strong> — 해당 품목만 (휠체어·전동스쿠터는 면제)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>보조기기 급여비 지급청구서</strong> (별지 제14호의5서식)</span></li>
+              <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>통장 사본</strong> (계좌 입금 시)</span></li>
+            </ul>
+            <p class="doc-note">청구 창구: 거주지 관할 주민센터·시·군·구청</p>
+          </article>
+        </div>
+
+        <div class="callout reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><strong>차상위계층이라면</strong> — 차상위 본인부담경감 대상자는 건강보험 가입자이므로 국민건강보험공단에 청구하며, 최저금액의 100%를 공단이 부담합니다(본인부담 없음). 어느 경우든 기준액·고시금액을 초과하는 금액은 본인 부담입니다.</span>
+        </div>
+
+        <p class="source-line">출처: 국민건강보험공단 장애인보조기기 급여 안내 · 「국민건강보험법」 시행규칙 제26조·별표 7 · 「의료급여법」 시행규칙 제25조 · 보건복지부고시 제2026-56호</p>
+      </div>
+
+      <!-- ---------- Panel: 자격조건 ---------- -->
+      <div class="tab-panel" role="tabpanel" id="panel-support-eligibility" aria-labelledby="tab-support-eligibility" hidden>
+        <p class="panel-lead">지원 대상은 <strong>장애인복지법에 따라 등록한 장애인</strong> 중 해당 보조기기의 세부 인정기준을 충족하는 분입니다. 최종 대상 여부는 전문의 처방과 공단(또는 지자체) 심사로 결정됩니다.</p>
+
+        <div class="info-grid">
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h4>등록 장애인</h4>
+            <p>장애인복지법에 따라 등록된 지체·뇌병변·심장·호흡기 장애인 중 해당 장애 유형의 의학적 기준을 충족하고 전문의가 필요를 인정해야 합니다. 전동휠체어·전동스쿠터는 팔 근력·보행능력·인지 및 조작능력 기준을 함께 확인합니다.</p>
+          </article>
+
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+            </div>
+            <h4>내구연한</h4>
+            <p>같은 유형의 보조기기는 정해진 내구연한 안에 1인당 1회 지원받습니다. 수동휠체어 5년, 전동휠체어·전동스쿠터 6년, 전동휠체어·전동스쿠터용 전지는 1년 6개월입니다. 장애 상태가 크게 달라진 경우 전문의 처방으로 다시 인정될 수 있습니다.</p>
+          </article>
+
+          <article class="info-card reveal">
+            <div class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            </div>
+            <h4>국가유공자</h4>
+            <p>국가유공자는 보훈(지)청과 보훈병원 보장구센터를 통해 보철구(휠체어) 지급 절차를 진행합니다. 보훈병원 처방전이 필요하며, 건강보험 보조기기 급여와는 중복 적용이 제한될 수 있으므로 먼저 보훈청·보장구센터에서 지급·환급 여부를 확인하시길 권합니다. 상담해 드립니다.</p>
+          </article>
+        </div>
+
+        <h3 class="sub-title">2026년 기준액 및 내구연한</h3>
+        <div class="table-wrap reveal">
+          <table class="fact-table">
+            <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">2026년 장애인 보조기기 기준액 및 내구연한</caption>
+            <thead>
+              <tr>
+                <th scope="col">품목</th>
+                <th scope="col">구분</th>
+                <th scope="col">기준액</th>
+                <th scope="col">내구연한</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>수동휠체어</td><td>일반형</td><td class="num">480,000원</td><td>5년</td></tr>
+              <tr><td>수동휠체어</td><td>활동형</td><td class="num">1,000,000원</td><td>5년</td></tr>
+              <tr><td>수동휠체어</td><td>틸팅형·리클라이닝형</td><td class="num">800,000원</td><td>5년</td></tr>
+              <tr><td>수동휠체어</td><td>유모차형</td><td class="num">1,500,000원</td><td>5년</td></tr>
+              <tr><td>전동휠체어</td><td>가군</td><td class="num">2,360,000원</td><td>6년</td></tr>
+              <tr><td>전동휠체어</td><td>나군</td><td class="num">3,800,000원</td><td>6년</td></tr>
+              <tr><td>전동휠체어</td><td>다군</td><td class="num">3,800,000원</td><td>6년</td></tr>
+              <tr><td>의료용 스쿠터</td><td>—</td><td class="num">1,920,000원</td><td>6년</td></tr>
+              <tr><td>전동휠체어·의료용 스쿠터용 전지</td><td>2개 1세트</td><td class="num">190,000원</td><td>1년 6개월</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span><strong>지원금 계산 방식</strong> — 공단(기금) 부담금은 ①기준액, ②제품별 고시금액, ③실제 구입가 중 가장 낮은 금액의 90%(건강보험 일반) 또는 100%(차상위 본인부담경감·의료급여)입니다. 기준액과 고시금액을 넘는 금액은 본인 부담이므로, 구입 전에 제품의 고시금액과 기준액을 함께 확인하는 것이 좋습니다. 전동휠체어·전동스쿠터용 전지는 본체 구입 후 1년 6개월이 지나야 급여 대상이 됩니다.</span>
+        </div>
+
+        <div class="callout reveal" style="background:#FFF9EA;border-color:#F0DFAF;border-left-color:#C99A2E;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span><strong>중복 지원 제한</strong> — 국가유공자, 산업재해 대상자, 장기요양수급자 등 다른 법령에 따라 보조기기에 상당하는 급여를 받을 수 있는 경우에는 건강보험 보조기기 급여가 제한될 수 있습니다. 국민건강보험공단(1577-1000)에 먼저 확인해 주세요.</span>
+        </div>
+
+        <p class="source-line">출처: 보건복지부고시 제2026-56호 별표 5(2026. 3. 25. 시행) · 국민건강보험공단 장애인보조기기 급여제도 안내 · 중앙보훈병원 보장구센터 국가유공자 보철구 지급규정</p>
+      </div>
+    </div>
+
+    <div class="section-note reveal">
+      <p><strong>정부지원이 처음이신가요?</strong> 처방전에 어떤 품목이 적혀 있는지 사진으로 보내 주시면, 어떤 절차와 서류가 필요한지 확인해 드립니다.</p>
+      <a class="btn btn-kakao" href="https://open.kakao.com/o/sPiHof2i" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        카톡으로 처방전 문의하기
+      </a>
+    </div>
+    </div>
+  </div>
+</div>
+
 <!-- ================= LIGHTBOX ================= -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기" aria-hidden="true">
   <span class="lb-count" id="lbCount" aria-live="polite"></span>
@@ -2487,6 +2555,49 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
     }
   });
 
+  /* ---------- Support Modal (1-cut entry) ---------- */
+  var supportModal = document.getElementById('supportModal');
+  var supportModalBody = document.getElementById('supportModalBody');
+  var supportModalClose = document.getElementById('supportModalClose');
+  function openSupportModal(panelId) {
+    if (!supportModal) return;
+    if (shopModal && shopModal.classList.contains('open')) closeShopModal();
+    activateTab(panelId || 'panel-support-steps');
+    supportModal.classList.add('open');
+    supportModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (supportModalBody) supportModalBody.scrollTop = 0;
+  }
+  function closeSupportModal() {
+    if (!supportModal) return;
+    supportModal.classList.remove('open');
+    supportModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  Array.prototype.slice.call(document.querySelectorAll('[data-open-support]')).forEach(function (el) {
+    el.addEventListener('click', function () {
+      openSupportModal(el.getAttribute('data-open-support'));
+    });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSupportModal(el.getAttribute('data-open-support'));
+      }
+    });
+  });
+  if (supportModalClose) supportModalClose.addEventListener('click', closeSupportModal);
+  if (supportModal) {
+    supportModal.addEventListener('click', function (e) {
+      if (e.target === supportModal) closeSupportModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && supportModal && supportModal.classList.contains('open')) {
+      var lbEl = document.getElementById('lightbox');
+      if (!lbEl || !lbEl.classList.contains('open')) closeSupportModal();
+    }
+  });
+
   /* ---------- Links that jump to a tab panel ---------- */
   Array.prototype.slice.call(document.querySelectorAll('a[href^="#panel-"]')).forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -2496,6 +2607,9 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
       if (id.indexOf('panel-shop-') === 0) {
         e.preventDefault();
         openShopModal(id);
+      } else if (id.indexOf('panel-support-') === 0) {
+        e.preventDefault();
+        openSupportModal(id);
       } else {
         activateTab(id);
       }
@@ -2504,6 +2618,7 @@ section[id], footer[id], .tab-panel[id]{scroll-margin-top:calc(var(--header-h) +
   if (location.hash && location.hash.indexOf('#panel-') === 0) {
     var hid = location.hash.slice(1);
     if (hid.indexOf('panel-shop-') === 0) openShopModal(hid);
+    else if (hid.indexOf('panel-support-') === 0) openSupportModal(hid);
     else activateTab(hid);
   }
 
